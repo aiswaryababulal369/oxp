@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OXP UX design pack</title>
+<meta name="claude:search" content="UX design pack for OXP, a Kerala experience booking web app with four user roles: traveller, vendor, admin and affiliate. It holds user journey maps, a sitemap and screen inventory mapped to use cases, low-fidelity wireframes, and a design system with colour tokens, type, components and WCAG 2.1 AA checks. Plum and marigold styling, like a product design specification.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#FAF8FC,#140A1F);--sf:light-dark(#FFFFFF,#1F1330);--ink:light-dark(#1B1424,#F3EEF8);--mu:light-dark(#5E5468,#B8ADC4);
+--ln:light-dark(#E4DEEA,#3A2A4D);--bd:light-dark(#8C8496,#7E7390);
+--pr:light-dark(#3D0066,#D4B5F5);--prc:light-dark(#FFFFFF,#1B1424);--prt:light-dark(#F1E8FA,#2C1A45);
+--ac:#F2A900;--ok:light-dark(#17663A,#6DD49A);--okt:light-dark(#E6F4EA,#163322);--er:light-dark(#B42318,#FF8A80);--ert:light-dark(#FDECEA,#3A1717);
+--wa:light-dark(#7A4B00,#F2C94C);--wat:light-dark(#FFF4D6,#33280F);--in:light-dark(#0B5C6B,#7FD3E0);--int:light-dark(#E3F3F5,#0F2E33);
+--wf:light-dark(#D9D4DE,#3A3245);--wfd:light-dark(#9A93A3,#6C6378)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Plus Jakarta Sans","Noto Sans",sans-serif;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05}
+h2{font-size:clamp(26px,3.4vw,36px);margin-top:.2em}
+h3{font-size:21px;margin-top:1.4em}
+h4{font-size:16px}
+p{max-width:70ch}
+a{color:var(--pr)}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.hero{background:#3D0066;color:#fff}
+.hero p{color:#E9DDF5;font-size:17px}
+.hero a{color:#fff}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.nav a{color:#fff;text-decoration:none;border:1px solid #9C7BC0;border-radius:999px;padding:9px 16px;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{background:#5B2A8A}
+.nav a.go{background:#F2A900;color:#1B1424;border-color:#F2A900;font-weight:700}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.lanes{margin-top:30px;background:#2A0047;border-radius:16px;padding:18px;overflow-x:auto}
+.lane{display:grid;grid-template-columns:110px repeat(6,minmax(120px,1fr));gap:8px;align-items:center;min-width:900px;margin-bottom:8px}
+.lane b{font-size:14px;color:#E9DDF5}
+.st{background:#fff;color:#1B1424;border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.3}
+.st.k{background:#F2A900}
+.st.e{background:transparent;border:1px dashed #7E5BA6;color:#C9B4E0}
+.alt{background:var(--sf);border-block:1px solid var(--ln)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:18px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--sf)}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--ln)}
+th{font-family:"Plus Jakarta Sans",sans-serif;font-size:13px;color:var(--mu);background:var(--bg)}
+.tag{display:inline-block;border-radius:999px;padding:2px 9px;font-size:13px;font-weight:600;white-space:nowrap}
+.t-pr{background:var(--prt);color:var(--pr)}.t-ok{background:var(--okt);color:var(--ok)}.t-er{background:var(--ert);color:var(--er)}.t-wa{background:var(--wat);color:var(--wa)}.t-in{background:var(--int);color:var(--in)}.t-mu{background:var(--bg);color:var(--mu);border:1px solid var(--ln)}
+.asm{display:inline-flex;gap:4px;align-items:center;border:1px dashed var(--wa);color:var(--wa);background:var(--wat);border-radius:6px;padding:1px 7px;font-size:13px;font-weight:600}
+.feel{display:flex;gap:3px;align-items:flex-end;height:46px}
+.feel i{display:block;width:100%;border-radius:4px 4px 0 0;background:var(--pr)}
+.feel i.lo{background:var(--er)}
+.role{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.role .tag{font-size:14px}
+.map td:first-child{font-weight:600;white-space:nowrap}
+.tree{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.tree ul{margin:0;padding-left:18px}.tree li{margin:3px 0;font-size:15px}
+.tree code,td code{font-size:13px;background:var(--bg);border-radius:4px;padding:0 4px}
+.wfs{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.wf{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px}
+.ph{border:2px solid var(--wfd);border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:7px;min-height:430px;background:var(--bg)}
+.ph.d{min-height:300px;border-radius:8px}
+.w{background:var(--wf);border-radius:5px;font-size:12px;line-height:1.25;padding:6px 8px;color:var(--ink);position:relative}
+.w.img{height:90px;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,var(--wf) 0 8px,transparent 8px 16px);border:1px solid var(--wfd)}
+.w.btn{background:var(--wfd);color:var(--bg);text-align:center;font-weight:700;padding:9px}
+.w.ln{background:transparent;border-bottom:2px solid var(--wf);border-radius:0;padding:4px 0}
+.w.ol{background:transparent;border:1.5px dashed var(--wfd)}
+.w.row{display:flex;gap:6px;background:transparent;padding:0}
+.w.row>.w{flex:1}
+.w .n{position:absolute;right:-6px;top:-8px;background:var(--ac);color:#1B1424;border-radius:999px;width:18px;height:18px;font-size:11px;font-weight:700;display:grid;place-items:center}
+.wf ol{font-size:14px;padding-left:20px;margin:10px 0 0}
+.wf h4{margin-bottom:2px}.wf .uc{font-size:13px;color:var(--mu);margin-bottom:8px}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px}
+.chip{border:1px solid var(--ln);border-radius:12px;overflow:hidden;background:var(--sf);font-size:13px}
+.chip div:first-child{height:64px;display:flex;align-items:flex-end;padding:8px;font-weight:700;font-size:14px}
+.chip div+div{padding:8px 10px}
+.typ div{border-bottom:1px solid var(--ln);padding:10px 0;display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.typ span{font-size:13px;color:var(--mu);width:170px;flex:none}
+.cmp{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+button,.b{font:600 16px/1 "Noto Sans",sans-serif;border-radius:12px;min-height:48px;padding:0 20px;border:2px solid transparent;cursor:pointer}
+.bp{background:var(--pr);color:var(--prc)}.bs{background:transparent;border-color:var(--pr);color:var(--pr)}.bg{background:transparent;color:var(--pr);text-decoration:underline}.bd{background:var(--er);color:#fff}
+.bp:disabled{background:var(--ln);color:var(--mu);cursor:not-allowed}
+label{font-weight:600;font-size:14px;display:block;margin-bottom:4px}
+input{font:16px "Noto Sans",sans-serif;border:1.5px solid var(--bd);border-radius:10px;padding:11px 12px;width:100%;background:var(--sf);color:var(--ink);min-height:48px}
+input[aria-invalid=true]{border-color:var(--er);border-width:2px}
+.err{color:var(--er);font-size:14px;margin-top:4px}
+.fld{max-width:320px;flex:1 1 240px}
+.step{display:inline-flex;align-items:center;border:1.5px solid var(--bd);border-radius:12px;overflow:hidden}
+.step button{border-radius:0;min-width:48px;background:transparent;color:var(--pr);font-size:22px;padding:0}
+.step output{min-width:44px;text-align:center;font-weight:700}
+.slot{border:1.5px solid var(--bd);border-radius:12px;padding:8px 14px;min-height:48px;background:var(--sf);color:var(--ink);text-align:left;font-size:15px;line-height:1.25}
+.slot small{display:block;color:var(--mu);font-weight:400;font-size:13px}
+.slot[aria-pressed=true]{border:2px solid var(--pr);background:var(--prt)}
+.slot:disabled{opacity:.55;text-decoration:line-through}
+.cd{background:var(--wat);color:var(--wa);border-radius:10px;padding:10px 14px;font-weight:600;font-size:14px}
+.toast{background:#1B1424;color:#fff;border-radius:12px;padding:12px 16px;font-size:14px}
+.chk{list-style:none;padding:0;margin:0;columns:2 300px;column-gap:28px}
+.chk li{break-inside:avoid;padding:8px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.chk b{color:var(--pr)}
+footer{color:var(--mu);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mu)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+<div class="in">
+<h1>OXP UX design pack</h1>
+<p>Phase 1 UX and UI for the OXP web app (PWA), built from BRD v2 and the FRS of 13 Dec 2026. One booking moves through four people: a traveller books and pays, a vendor is alerted and scans the ticket, OXP staff verify, refund and settle, and an affiliate earns a fee. Rules the owners have not signed off yet appear in the screens with a dashed <span class="asm" style="background:#FFF4D6;color:#7A4B00;border-color:#7A4B00">Proposed · A-n</span> tag so nobody mistakes them for final policy.</p>
+<nav class="nav" aria-label="Sections">
+<a class="go" href="https://claude.ai/artifact/TeNvdRMapSCaZM3Tf2EbVS" id="protolink">Open the clickable prototype</a>
+<a href="#scope">Scope</a><a href="#journeys">Journeys</a><a href="#sitemap">Sitemap and inventory</a><a href="#wireframes">Wireframes</a><a href="#system">Design system</a><a href="#a11y">Accessibility</a><a href="#assumptions">Assumptions in UI</a>
+</nav>
+<div class="lanes" role="img" aria-label="Swimlane of one booking across four roles: the traveller searches, picks a slot, pays the advance and gets a QR ticket; the vendor is alerted, confirms the day and scans the ticket; OXP staff verify vendors, handle refunds and run the Wednesday payout; the affiliate's standee scan is attributed and the fee is earned on completion.">
+<div class="lane"><b>Traveller</b><div class="st">Scan standee or open link</div><div class="st">Search, pick slot</div><div class="st k">OTP, pay advance</div><div class="st k">QR ticket, offline</div><div class="st">Board, pay balance</div><div class="st">Review or dispute</div></div>
+<div class="lane"><b>Vendor</b><div class="st e">Verified earlier</div><div class="st e">Slots on sale</div><div class="st k">Booking alert</div><div class="st">Confirm day, manifest</div><div class="st k">Scan, record balance</div><div class="st">Weekly statement</div></div>
+<div class="lane"><b>Admin</b><div class="st">Verify documents</div><div class="st e">Hub board live</div><div class="st e">Payment webhook</div><div class="st">Weather stop if needed</div><div class="st">Disputes, refunds</div><div class="st k">Reconcile, pay out Wed</div></div>
+<div class="lane"><b>Affiliate</b><div class="st k">Scan logged, 7 days</div><div class="st e">Attribution on hold</div><div class="st">Referral pending</div><div class="st e">—</div><div class="st">Fee earned on boarding</div><div class="st k">Monthly statement</div></div>
+</div>
+</div>
+</header>
+
+<section class="band" id="scope">
+<div class="in">
+<h2>Phase 1 scope the design follows</h2>
+<div class="grid">
+<div class="card"><h4>In</h4><p>Alappuzha and Kochi hubs. Boats (shikara, motor boat), kayak and canoe, e-bikes, village experiences. Private or shared mode per slot. Instant confirmation after payment. Stays and multi-day trips as a WhatsApp enquiry only. English everywhere, vendor portal also in Malayalam.</p></div>
+<div class="card"><h4>Out (shown in the old prototype)</h4><p>4x4 jeeps, cabs and the driver or fleet console. Munnar, Vagamon and Thekkady hubs. The 50% part-payment plan and the 20% advance. Vendor Accept or Decline on a booking: the FRS confirms instantly (A-3), so the vendor acknowledges the alert instead.</p></div>
+<div class="card"><h4>Design principles</h4><p>Book in under 90 seconds first time and 45 seconds returning (A-12). Money is always itemised before the pay button. Every ticket works offline. Vendor screens are one-thumb, high contrast and work in bright sun on a jetty. Staff screens are dense tables with keyboard use and audit notes.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="journeys">
+<div class="in">
+<h2>User journey maps</h2>
+<p>Each map reads left to right through the stages of one goal. The bar row shows how the person is likely to feel at each stage (taller is better; red marks a low). Pain points come from the BRD edge cases and FRS exceptions; the last row is how the design answers them.</p>
+<div id="jm"></div>
+</div>
+</section>
+
+<section class="band" id="sitemap">
+<div class="in">
+<h2>Sitemap and screen inventory</h2>
+<p>One Next.js PWA with four route groups (FRS 3.1). Screens marked Should can follow within Phase 1.</p>
+<div class="tree" id="tree"></div>
+<h3>Screen inventory</h3>
+<p>Every screen, mapped to its use cases. The last column says whether the clickable prototype includes it.</p>
+<div class="scroll"><table class="stack" id="inv"><thead><tr><th>ID</th><th>Screen</th><th>Route</th><th>Use cases</th><th>Priority</th><th>Key states</th><th>Prototype</th></tr></thead><tbody></tbody></table></div>
+</div>
+</section>
+
+<section class="band alt" id="wireframes">
+<div class="in">
+<h2>Low-fidelity wireframes</h2>
+<p>Structure only: grey blocks, no colour or final copy. Numbered markers match the notes under each frame. Phone frames for traveller, vendor and affiliate; a desktop frame for admin.</p>
+<div class="wfs" id="wfs"></div>
+</div>
+</section>
+
+<section class="band" id="system">
+<div class="in">
+<h2>Design system</h2>
+<p>Named "Kayal" (backwater). Plum carries the OXP brand from the existing prototype; marigold is the one sharp accent for the main action moment and focus rings; status colours are kept for booking states. Every text pair below meets WCAG 2.1 AA, and both light and dark values are given.</p>
+<h3>Colour tokens</h3>
+<div class="sw" id="sw"></div>
+<h3>Type</h3>
+<p>Plus Jakarta Sans for headings and numbers, Noto Sans for body, Noto Sans Malayalam for the vendor portal so both scripts share metrics. Minimum body 16px; nothing below 13px.</p>
+<div class="typ">
+<div><span>Display 32/1.1 · 800</span><b style="font:800 32px/1.1 'Plus Jakarta Sans'">Sunset shikara</b></div>
+<div><span>Title 24/1.2 · 700</span><b style="font:700 24px/1.2 'Plus Jakarta Sans'">Pick a slot</b></div>
+<div><span>Heading 18/1.3 · 700</span><b style="font:700 18px/1.3 'Plus Jakarta Sans'">Cancellation policy</b></div>
+<div><span>Body 16/1.55 · 400</span><span style="width:auto;font-size:16px;color:var(--ink)">Boarding point is the Finishing Point jetty.</span></div>
+<div><span>Label 14/1.4 · 600</span><b style="font-size:14px">Guests</b></div>
+<div><span>Caption 13/1.4 · 400</span><span style="width:auto;font-size:13px;color:var(--mu)">Prices include taxes.</span></div>
+<div><span>Malayalam 17/1.6 · 600</span><b lang="ml" style="font:600 17px/1.6 'Noto Sans Malayalam'">ഇന്നത്തെ ബുക്കിംഗുകൾ</b></div>
+<div><span>Money 28/1 · 800 tabular</span><b style="font:800 28px/1 'Plus Jakarta Sans';font-variant-numeric:tabular-nums">₹720</b></div>
+</div>
+<h3>Spacing, radius, elevation</h3>
+<p>4px base grid: 4, 8, 12, 16, 24, 32, 48. Radius 6 (tags), 12 (buttons, inputs, cards), 20 (sheets, ticket). One shadow for sheets and the alert overlay only; cards use a 1px line. Breakpoints: 360 phone, 600 large phone, 900 tablet, 1200 desktop admin.</p>
+<h3>Components</h3>
+<div class="grid">
+<div class="card"><h4>Buttons</h4><div class="cmp"><button class="bp">Pay ₹720</button><button class="bs">Reschedule</button><button class="bg">Reset filters</button><button class="bd">Cancel booking</button><button class="bp" disabled>Book</button></div><p style="font-size:14px;color:var(--mu)">48px tall, full width on phones. One primary per screen. Danger only for actions that cost money or cannot be undone, always behind a quote sheet.</p></div>
+<div class="card"><h4>Fields</h4><div class="cmp"><div class="fld"><label for="d1">Lead name</label><input id="d1" value="Anjali Menon"></div><div class="fld"><label for="d2">Email</label><input id="d2" value="anjali@" aria-invalid="true" aria-describedby="d2e"><div class="err" id="d2e">Enter a full email, like name@example.com</div></div></div><p style="font-size:14px;color:var(--mu)">Label above, never placeholder-only. Errors in text plus a 2px red border, linked by aria-describedby.</p></div>
+<div class="card"><h4>Slot pills and stepper</h4><div class="cmp"><button class="slot" aria-pressed="true">4:30 PM<small>Private · 1 boat</small></button><button class="slot" aria-pressed="false">6:00 PM<small>Shared · 3 seats left</small></button><button class="slot" disabled>7:30 AM<small>Closed</small></button></div><div class="cmp"><span style="font-weight:600;width:70px">Adults</span><div class="step"><button aria-label="Fewer adults">−</button><output>2</output><button aria-label="More adults">+</button></div></div></div>
+<div class="card"><h4>Status and feedback</h4><div class="cmp"><div class="cd" role="timer">Slot held for 8:42. We keep it while you pay.</div><span class="asm">Proposed · A-1</span><div class="toast" role="status">Ticket saved for offline use</div></div></div>
+</div>
+<h3>Booking state chips</h3>
+<p>All 14 FRS states, each with text and a tone. Tone never carries meaning alone.</p>
+<div class="cmp" id="states"></div>
+<h3>Icons</h3>
+<p>2px stroke line icons on a 24px grid, drawn in-house; every icon-only button gets an aria-label. No emoji in the product.</p>
+<div class="cmp" id="icons" style="color:var(--pr)"></div>
+</div>
+</section>
+
+<section class="band alt" id="a11y">
+<div class="in">
+<h2>WCAG 2.1 AA: how each screen meets it</h2>
+<ul class="chk">
+<li><b>1.4.3 Contrast.</b> Text pairs in the token table are 5.7:1 or better; muted text 6.8:1.</li>
+<li><b>1.4.11 Non-text contrast.</b> Input borders #8C8496 give 3.6:1 on white; focus ring is a 3px marigold outline.</li>
+<li><b>2.5.5 and touch targets.</b> Every tappable item is at least 44 by 44px; primary buttons 48px.</li>
+<li><b>2.2.1 Timing adjustable.</b> The 10-minute hold is an inventory limit (real-time exception), but we still warn at 2 minutes via aria-live and offer to re-hold the same slot on expiry.</li>
+<li><b>4.1.3 Status messages.</b> Payment confirming, slots refreshed, ticket saved and scan results are announced in polite live regions; errors are assertive.</li>
+<li><b>1.3.1 and 3.3.2 Labels.</b> Visible labels on every field; guest counts are labelled steppers with an output.</li>
+<li><b>3.3.1 and 3.3.3 Errors.</b> Error text names the fix ("Enter a 10-digit mobile number starting 6 to 9").</li>
+<li><b>1.4.10 Reflow.</b> All screens work at 320px; admin tables stack into labelled rows on phones.</li>
+<li><b>3.1.2 Language of parts.</b> Malayalam strings carry lang="ml" so screen readers switch voice.</li>
+<li><b>1.1.1 and 2.1.1 Scanner alternative.</b> The QR scanner always offers "Enter booking ref" for staff who cannot use the camera.</li>
+<li><b>1.3.3 and sound.</b> Booking alerts use sound, vibration and a full-screen visual; none relies on one sense.</li>
+<li><b>2.4.7 Focus visible, 2.4.3 order.</b> Sheets trap focus and return it to the button that opened them.</li>
+<li><b>1.4.4 Resize.</b> Text scales to 200% without loss; the QR stays at least 200px.</li>
+<li><b>2.3.3 and motion.</b> Pulses and countdown animation stop under reduced-motion.</li>
+</ul>
+</div>
+</section>
+
+<section class="band" id="assumptions">
+<div class="in">
+<h2>Unconfirmed rules as they appear in the UI</h2>
+<p>These come from the FRS (A-1 to A-14, BRD decisions D-1 to D-23). Each is a config value, so a decision changes copy and numbers, not layout.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>ID</th><th>Rule used</th><th>Where the user sees it</th><th>Owner</th></tr></thead><tbody id="asm"></tbody></table></div>
+<h3>Open UX questions</h3>
+<div class="grid">
+<div class="card"><h4>Vendor accept step</h4><p>The brief mentions vendor accept, but A-3 confirms instantly. The prototype shows an Acknowledge alert. If the owner wants an accept step, Checkout would need a pending state and the 90-second target changes.</p></div>
+<div class="card"><h4>Malayalam copy</h4><p>The vendor strings in the prototype are a working draft. They need review by a native speaker and the vendor agreement owner before launch.</p></div>
+<div class="card"><h4>Photography and maps</h4><p>Listing images are drawn placeholders. Real vendor photos (3 to 15 per listing, VR-28) and the Google Maps pin replace them in build.</p></div>
+<div class="card"><h4>Gateway screen</h4><p>The payment sheet is a neutral stand-in. In build, the gateway's own checkout opens with UPI intent on mobile; OXP screens wrap it before and after.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="proto">
+<div class="in">
+<h2>Clickable prototype</h2>
+<p id="protop">The prototype covers traveller search to book to pay to QR ticket, cancel and weather rebook; vendor alert, scan and payout; admin vendor verification and refunds; and the affiliate dashboard. It also has an "All screens" board with every high-fidelity screen side by side. <a href="https://claude.ai/artifact/TeNvdRMapSCaZM3Tf2EbVS">Open the OXP clickable prototype</a>.</p>
+</div>
+</section>
+
+<footer class="band"><div class="in">Sample names, numbers and bookings are illustrative. Sources: BRD v2 and FRS 1.0 draft, 13 Dec 2026.</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const J=[
+{r:'Traveller',t:'t-pr',g:'Book a sunset shikara for tomorrow from a phone, pay a small advance, board with a QR ticket.',
+s:[
+['Discover','Scans a standee at a homestay or opens a shared link; lands on Explore with hub and date preset','Explore','4','Not sure what is real or bookable; too many options','Hub tabs, tomorrow preset, "N slots left" on each card, verified badge'],
+['Choose','Compares private boat vs shared seat; checks the boarding point and what is included','Listing detail','4','Private vs shared price is confusing for groups','Live total and the "private costs less for your group" hint (BR-02)'],
+['Hold','Taps Book; slot held 10 minutes','Hold countdown','3','Fear of losing the slot while typing','Countdown always visible; warn at 2 min; re-hold on expiry'],
+['Verify','Enters phone; OTP auto-fills on Android','OTP','2','OTP delay or wrong number','Resend after 30 s, edit number, email OTP for non-Indian numbers'],
+['Pay','Chooses Advance or Full, ticks consent, pays by UPI','Checkout, gateway','2','What is charged now vs at the jetty; hidden fees','Fee table before Pay: due now, balance at venue, refund bands'],
+['Confirmed','Sees QR immediately; gets WhatsApp and email','Ticket','5','Payment done but no confirmation','"Confirming" state with polling and a clear fallback message'],
+['Travel day','Finds the jetty offline, shows QR, pays the balance','Offline ticket, map','4','No signal at the jetty','Ticket cached by the service worker; offline banner'],
+['After','Reviews, or cancels/reschedules earlier; responds to a weather cancel','My Trips, Help','3','Unclear refund; weather surprises','Quote sheet with exact refund; refund or substitute choice with deadline']]},
+{r:'Vendor',t:'t-in',g:'Run today\'s trips without missing a booking, board the right guests, and be paid correctly every Wednesday.',
+s:[
+['Onboard','Signs up by OTP, picks Malayalam, adds PAN, bank, documents, e-signs','Onboarding wizard','2','Many documents; bank verification fails','Checklist per category, save and resume, plain-language errors'],
+['Set up','Adds boat, listing, prices and a weekly slot rule','Assets, listings','3','Price inversion private vs shared','Inline warning (VR-26); preview of generated slots'],
+['Morning','Gets 7:00 manifest; taps Confirm day; blocks a slot for maintenance','Today','4','Forgets to confirm; hub calls','One big Confirm day button; reminder at 8:00'],
+['Alert','New booking arrives with sound and full-screen alert','Booking alert','4','Missed alerts in a noisy jetty','Sound, vibration and WhatsApp; Acknowledge clears it'],
+['Board','Scans each QR, enters guests boarded and balance collected','Scan, result','3','Poor network, duplicate or old tickets','Offline scan on the check-in phone; clear red/amber reasons'],
+['Problem','Rain: cancels the slot with reason','Cancel slot','2','Fear of penalty','Shows "no penalty for weather or safety" before confirming'],
+['Get paid','Checks statement and next payout','Ledger','3','Deductions look opaque','Line-by-line: advance, commission, GST, TCS, TDS, holds with reasons']]},
+{r:'Admin and hub staff',t:'t-pr',g:'Keep supply safe and legal, fix problems fast, and move money correctly with an audit trail.',
+s:[
+['Verify','Opens the oldest application; checks each document; approves or returns with reasons','Verification queue','3','Expired or blurry documents','Per-document decision; expired docs block Approve; SLA timer'],
+['Watch','Monitors today\'s hub: unconfirmed vendors, boarded vs booked, exceptions','Live hub board','3','Duplicate scans and unsynced phones','Exceptions list with one-click acknowledge and note'],
+['Stop','Declares a weather stop for an area and time window','Weather stop','2','Fear of cancelling boarded guests','Preview of affected bookings; boarded excluded; starting-soon flagged'],
+['Resolve','Handles a no-show dispute; requests vendor evidence; decides','Tickets and disputes','2','Back-and-forth, SLA breaches','Evidence timeline, 24 h vendor timer, policy refund pre-calculated'],
+['Refund','Approves an exceptional refund (Finance)','Refund approval','3','Who bears the cost','Split OXP vs vendor; maker and checker are different people'],
+['Settle','Reconciles gateway; runs Wednesday payout','Finance','4','Mismatches block payouts','Mismatch list linked to bookings; holds explained per line']]},
+{r:'Affiliate',t:'t-wa',g:'See that the standee at the front desk earns money, and know when it will be paid.',
+s:[
+['Apply','Signs up, adds PAN, bank, locations, e-signs','Apply','3','Paperwork','Short form; standees issued after verification'],
+['Place','Puts the QR standee at reception','Standees','4','Is it working?','Scan count per standee, live'],
+['Track','Watches scans, bookings and conversion','Dashboard','4','Guest data privacy','Masked booking refs, no guest names (FR-F7)'],
+['Earn','Fee turns Pending, then Earned when the guest boards','Referrals','3','Why a fee vanished','Status per referral: cancelled, clawed back, self-referral'],
+['Get paid','Statement on the 1st, payout by the 10th','Statements','4','Minimum and invoice rules','Shows threshold ₹500 and invoice needed if GST-registered']]}
+];
+document.getElementById('jm').innerHTML=J.map(j=>{
+const feel=j.s.map(x=>`<td><div class="feel" role="img" aria-label="Feeling ${x[3]} of 5"><i class="${x[3]<3?'lo':''}" style="height:${x[3]*20}%"></i></div></td>`).join('');
+const row=(n,i)=>`<tr><td>${n}</td>${j.s.map(x=>`<td>${esc(x[i])}</td>`).join('')}</tr>`;
+return `<h3 class="role"><span class="tag ${j.t}">${j.r}</span></h3><p><b>Goal:</b> ${esc(j.g)}</p>
+<div class="scroll"><table class="map" style="min-width:${j.s.length*150+120}px"><thead><tr><th>Stage</th>${j.s.map(x=>`<th>${x[0]}</th>`).join('')}</tr></thead><tbody>
+${row('Doing',1)}${row('Screen',2)}<tr><td>Feeling</td>${feel}</tr>${row('Pain point',4)}${row('Design answer',5)}</tbody></table></div>`}).join('');
+
+const T=[
+['Traveller (/)',['Explore <code>/</code>',['Listing <code>/x/{slug}</code>',['Checkout <code>/checkout/{hold}</code>',['OTP sheet','Gateway','Confirming']],'Ticket <code>/trips/{ref}</code>'],'My Trips <code>/trips</code>',['Reschedule','Cancel quote','Weather choice','Help and dispute','Pay balance (Should)','Review (Should)'],'Plan my trip (Should)','Privacy centre','Sign in (OTP)']],
+['Vendor (/vendor)',['Sign up and onboarding',['Business, PAN, bank','Documents','E-sign agreement'],'Today',['Confirm day','Block slot','Booking alert overlay'],'Scan',['Result, guests, balance','No-show','Offline sync'],'Calendar','Assets and listings',['Price change (Should)'],'Ledger and payouts','Documents','Staff (Should)','Help','Language: English / മലയാളം']],
+['Admin (/admin)',['Dashboard','Verification queue',['Vendor or affiliate review'],'Live hub board',['Weather stop','Incidents'],'Booking search',['Booking detail','Assisted booking (Should)'],'Tickets and disputes','Finance',['Reconciliation','Refund approvals','Payout runs','Tax reports'],'Catalogue','Commission and policy','Affiliates','Notifications','Privacy requests','Users and roles']],
+['Affiliate (/partner)',['Apply','Dashboard','Referrals',['Attribution dispute (Should)'],'Statements','Standees','Assisted booking (Should)','Profile']]
+];
+const li=a=>'<ul>'+a.map((x,i)=>Array.isArray(x)?'':`<li>${x}${Array.isArray(a[i+1])?li(a[i+1]):''}</li>`).join('')+'</ul>';
+document.getElementById('tree').innerHTML=T.map(t=>`<div class="card"><h4>${t[0]}</h4>${li(t[1])}</div>`).join('');
+
+const P='<span class="tag t-ok">Yes</span>',N='<span class="tag t-mu">No</span>',M='Must',S='Should';
+const I=[
+['T1','Explore','/','UC-T01, UC-F02',M,'Results, no results, offline',P],
+['T2','Listing and slot picker','/x/{slug}','UC-T02',M,'Slot closed, few seats left, private-only, cheaper mode hint',P],
+['T3','Hold countdown','overlay','UC-T03',M,'Held, 2-min warning, expired, sold out, hold limit',P],
+['T4','Phone OTP','sheet','UC-T04',M,'Sent, auto-fill, wrong code, locked 15 min, resend',P],
+['T5','Checkout','/checkout/{hold}','UC-T05',M,'Advance or Full, field errors, hold expired',P],
+['T6','Payment and confirming','gateway + poll','UC-T05, UC-SYS1',M,'Success, failed retry, still confirming after 60 s',P],
+['T7','Ticket','/trips/{ref}','UC-T06',M,'Active, offline, balance due or paid',P],
+['T8','My Trips','/trips','UC-T07',M,'Upcoming, past, action needed, offline',P],
+['T9','Reschedule','sheet','UC-T08',M,'Pay difference, refund, not allowed',N],
+['T10','Cancel quote','sheet','UC-T09, UC-SYS2',M,'Band >48 h, 24-48 h, <24 h, quote stale',P],
+['T11','Weather or vendor cancel choice','/trips/{ref}/choose','UC-T10',M,'Refund, substitute, deadline passed',P],
+['T12','Help and dispute','/trips/{ref}/help','UC-T11',M,'Topics, dispute window passed',P],
+['T13','Pay balance','sheet','UC-T12',S,'Due, paid',N],
+['T14','Review','/trips/{ref}/review','UC-T13',S,'Eligible, published',N],
+['T15','Plan my trip','/plan-my-trip','UC-T14',S,'Form, opens WhatsApp',N],
+['T16','Privacy centre','/privacy-centre','UC-T15',M,'Consents, request filed',N],
+['V1','Vendor onboarding','/vendor/onboarding','UC-V01',M,'Draft, bank failed, submitted, returned',N],
+['V2','Today','/vendor/today','UC-V03, UC-V05',M,'Unconfirmed, confirmed, manifest cached',P],
+['V3','Booking alert','overlay','UC-V04',M,'Sound off prompt, unacknowledged',P],
+['V4','Scan and result','/vendor/scan','UC-V06, UC-V07, UC-V08',M,'Valid, already boarded, invalid, outside window, offline lead',P],
+['V5','No-show','sheet','UC-V09',M,'Before grace (locked), marked',N],
+['V6','Cancel slot','sheet','UC-V10',M,'Weather/safety (no penalty), other (penalty)',P],
+['V7','Calendar','/vendor/calendar','UC-V02, UC-V03',M,'Open, blocked, sold out',N],
+['V8','Assets and listings','/vendor/assets','UC-V02, UC-V11',M,'Draft, in review, published',N],
+['V9','Ledger and payouts','/vendor/ledger','UC-V12',M,'Next payout, on hold, paid',P],
+['V10','Staff','/vendor/staff','UC-V13',S,'Invited, revoked',N],
+['A1','Verification queue','/admin/verification','UC-A01',M,'SLA, document expired, returned',P],
+['A2','Live hub board','/admin/hubs/{hub}/live','UC-A03, UC-A04, UC-A13',M,'Exceptions, weather stop preview',P],
+['A3','Tickets and disputes','/admin/tickets','UC-A05',M,'SLA breach, evidence requested, decided',P],
+['A4','Refund approvals','/admin/finance/refunds','UC-A06, UC-SYS2',M,'Above policy, needs manual UPI',P],
+['A5','Reconciliation and payouts','/admin/finance/*','UC-A07, UC-A08, UC-A09',M,'Mismatch, maker, checker',N],
+['A6','Catalogue, commission, policy','/admin/catalogue','UC-A02',M,'Overlap rejected, versioned',N],
+['A7','Booking search and assisted booking','/admin/bookings','UC-A11',S,'Payment link sent',N],
+['A8','Notifications','/admin/notifications','UC-A10',M,'Failed, resent',N],
+['A9','Privacy requests','/admin/privacy','UC-A12',M,'Verified, erasure limited',N],
+['A10','Users and roles','/admin/users','UC-A14',M,'TOTP enrolment, leaver',N],
+['F1','Affiliate dashboard','/partner','UC-F03',M,'Pending, earned, paid',P],
+['F2','Referrals','/partner/referrals','UC-F03, UC-F06',M,'Masked refs, clawback',P],
+['F3','Statements','/partner/statements','UC-F04',M,'Below ₹500, invoice needed',N],
+['F4','Apply','/partner/apply','UC-F01',M,'Submitted, returned',N]
+];
+document.querySelector('#inv tbody').innerHTML=I.map(r=>`<tr>${r.map((c,i)=>`<td>${i===2?`<code>${esc(c)}</code>`:i<6?esc(c):c}</td>`).join('')}</tr>`).join('');
+
+const W=[
+['Explore','T1 · UC-T01',0,[['bar','Logo · Sign in'],['row',['Alappuzha','Kochi']],['ol','Boats | Kayak | E-bike | Village',1],['row',['Date: tomorrow','Private / Shared']],['img','photo'],['ln','Sunset shikara · 2 h'],['ln','from ₹2,400 · 4 slots left',2],['img','photo'],['ln','Kayak dawn trail'],['bar','Explore · Trips · Help']],['Category pills scroll sideways','Price is for the selected mode']],
+['Listing and slot','T2 · UC-T02',0,[['img','gallery'],['ln','Title · Verified · Insured'],['row',['Mon 14','Tue 15','Wed 16']],['ol','4:30 PM · 6:00 PM · 7:30 AM closed',1],['row',['Private','Shared']],['row',['Adults − 2 +','Minors − 0 +']],['ol','Tip: private costs less for 4',2],['ln','Boarding point map'],['ln','Seller name · grievance contact'],['ln','Cancellation table',3],['btn','Book · ₹2,400']],['Seats left per slot, live','BR-02 hint','Policy shown before booking']],
+['Checkout','T5 · UC-T05',0,[['bar','Held 8:42',1],['ln','Phone verified'],['ln','Lead name'],['ln','Email'],['ln','Guests 2 adults (locked)'],['ol','[ ] I am 18+   [ ] I agree (notice v3)'],['ol','[ ] Offers by WhatsApp (optional)'],['row',['Advance ₹720','Full ₹2,400']],['ol','Due now · Balance at jetty · Fees',2],['btn','Pay ₹720']],['Countdown sticky at top','Fee table before Pay']],
+['Ticket','T7 · UC-T06',0,[['bar','Confirmed'],['img','QR 200px',],['ln','OXP-ALP-7K2Q9M'],['ln','Tue 15 · 4:30 PM · 2 h'],['ln','Finishing Point jetty · map'],['ln','Host phone · guests 2'],['ol','Balance at venue ₹1,680',1],['ol','Saved offline · sent on WhatsApp',2],['row',['Directions','Add to calendar']]],['Balance shown loud','Offline and delivery status']],
+['Vendor Today','V2 · UC-V03',0,[['bar','Today · EN | മല'],['ol','Tap to enable sound',1],['btn','Confirm day'],['ln','4:30 PM Shikara #04 · 2/1 private'],['ln','6:00 PM · 3 of 8 seats'],['ol','Manifest saved · check-in phone',2],['row',['Scan','Cancel slot']],['bar','Today · Scan · Calendar · Money']],['Web Audio needs one tap','Offline readiness']],
+['Vendor scan result','V4 · UC-V06, V08',0,[['bar','Back · Scan'],['img','camera'],['ol','Valid · Anjali M. · 2 guests',1],['row',['Boarded − 2 +','']],['ln','Balance ₹1,680'],['row',['UPI','Cash']],['row',['Paid online','Waived']],['btn','Done'],['ln','Enter booking ref instead',2]],['Green, amber or red result','Manual entry alternative']],
+['Vendor ledger','V9 · UC-V12',0,[['bar','Money'],['ol','Next payout Wed 17 Dec · ₹13,920',1],['ln','Week 8 to 14 Dec'],['ln','OXP-ALP-7K2Q… value ₹2,400'],['ln','− commission − GST − TCS − TDS'],['ln','On hold: dispute',2],['row',['Statement PDF','CSV']]],['A-7 weekly Wednesday','Hold reason per line']],
+['Admin verification','A1 · UC-A01',1,[['bar','OXP Admin · Verification · Support · Finance · Hub'],['row',['Queue (oldest first) · SLA','Vendor: Punnamada Boat Co. · PAN · bank verified']],['row',['3 waiting','Registration OK | Survey OK | Insurance: expired | Operator reg OK']],['row',['','Return with reason · Approve (disabled)']]],['Expired document blocks Approve']],
+['Admin dispute','A3 · UC-A05',1,[['bar','Tickets and disputes'],['row',['Queue by SLA','No-show challenge · OXP-KOC-3M8…']],['row',['P1 2 h left','Timeline: scan log, photo, messages']],['row',['','Request evidence (24 h) · Uphold · Reject']],['ol','Refund by policy ₹720 · Above policy → Finance',1]],['Exceptional refunds go to Finance approval']],
+['Affiliate dashboard','F1 · UC-F03',0,[['bar','Partner · Lake View Homestay'],['row',['Scans 142','Bookings 18']],['row',['Conv. 12.7%','Earned ₹4,860']],['img','monthly bars'],['ln','Standee: Reception · 96 scans'],['ln','OXP-ALP-7K**** · Pending ₹120',1],['ol','Paid by the 10th if ≥ ₹500',2]],['Refs masked','A-7 threshold']]
+];
+const wb=b=>{const[k,t,n]=b;const m=n?`<span class="n">${n}</span>`:'';
+if(k==='row')return `<div class="w row">${t.map(x=>x?`<div class="w">${esc(x)}</div>`:'<div></div>').join('')}</div>`;
+return `<div class="w ${k==='bar'?'':k}">${esc(t)}${m}</div>`};
+document.getElementById('wfs').innerHTML=W.map(w=>`<figure class="wf" style="margin:0${w[2]?';grid-column:1/-1':''}"><h4>${w[0]}</h4><div class="uc">${w[1]}</div><div class="ph${w[2]?' d':''}" aria-hidden="true">${w[3].map(wb).join('')}</div><ol>${w[4].map(x=>`<li>${esc(x)}</li>`).join('')}</ol></figure>`).join('');
+
+const C=[
+['Plum (primary)','--pr','#3D0066','#D4B5F5','Brand, primary buttons, links, selected states','15.1:1 on white'],
+['On primary','--prc','#FFFFFF','#1B1424','Text on primary','15.1:1'],
+['Plum tint','--prt','#F1E8FA','#2C1A45','Selected slot, tags','Plum text 12.7:1'],
+['Marigold (accent)','--ac','#F2A900','#F2A900','Focus ring, Pay moment, ticket stub; never text on white','Ink 8.9:1 on it'],
+['Ink','--ink','#1B1424','#F3EEF8','Body text','17.0:1'],
+['Muted','--mu','#5E5468','#B8ADC4','Secondary text','6.8:1 / 8.2:1'],
+['Canvas','--bg','#FAF8FC','#140A1F','Page background','—'],
+['Surface','--sf','#FFFFFF','#1F1330','Cards, sheets','—'],
+['Line','--ln','#E4DEEA','#3A2A4D','Dividers (decorative)','—'],
+['Field border','--bd','#8C8496','#7E7390','Inputs, steppers','3.6:1 non-text'],
+['Success','--ok','#17663A','#6DD49A','Confirmed, boarded, paid','7.0:1'],
+['Danger','--er','#B42318','#FF8A80','Errors, cancel, invalid ticket','6.6:1'],
+['Warning','--wa','#7A4B00','#F2C94C','Holds, pending, proposed rules','6.8:1 on tint'],
+['Info (backwater)','--in','#0B5C6B','#7FD3E0','Refunds, notices, vendor accent','7.6:1']];
+document.getElementById('sw').innerHTML=C.map(c=>`<div class="chip"><div style="background:${c[2]};color:${['#FFFFFF','#FAF8FC','#F1E8FA','#F2A900','#E4DEEA','#8C8496'].includes(c[2])?'#1B1424':'#fff'}">${c[0]}</div><div><code>${c[1]}</code> ${c[2]} · dark ${c[3]}<br>${esc(c[4])}<br><b>${c[5]}</b></div></div>`).join('');
+
+const ST=[['Held','wa'],['Payment pending','wa'],['Expired','mu'],['Confirmed','ok'],['Reschedule pending','wa'],['Vendor cancelled','er'],['Cancelled','er'],['Refund pending','in'],['Refunded','in'],['Boarded','ok'],['No-show','er'],['Completed','pr'],['Disputed','wa'],['Settled','mu']];
+document.getElementById('states').innerHTML=ST.map(s=>`<span class="tag t-${s[1]}">${s[0]}</span>`).join('');
+
+const IC={Search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',Boat:'<path d="M3 15h18l-3 4H6z"/><path d="M12 4v11M12 5l6 8h-6"/>',Ticket:'<path d="M4 7h16v3a2 2 0 000 4v3H4v-3a2 2 0 000-4z"/>',Scan:'<path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M7 12h10"/>',Bell:'<path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 20h4"/>',Rupee:'<path d="M7 5h10M7 9h10M9 5c5 0 5 8 0 8H7l7 7"/>',Pin:'<path d="M12 21s7-6 7-12a7 7 0 00-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',Cloud:'<path d="M7 17h10a4 4 0 000-8 6 6 0 00-11 2 3 3 0 001 6z"/><path d="M9 20l1-2M13 20l1-2"/>',Check:'<path d="M5 12l5 5 9-10"/>',Offline:'<path d="M3 3l18 18M8.5 16.5a5 5 0 017 0M5 13a10 10 0 015-2.7M19 13a10 10 0 00-3-2M12 20h.01"/>'};
+document.getElementById('icons').innerHTML=Object.entries(IC).map(([k,v])=>`<span style="display:inline-flex;flex-direction:column;align-items:center;gap:4px;width:72px;font-size:13px;color:var(--mu)"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--pr)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${v}</svg>${k}</span>`).join('');
+
+const A=[
+['A-1','Advance = max(30%, commission-cost floor), rounded up to ₹10','Checkout plan choice and fee table; ticket "balance at venue"','Founder, CA'],
+['A-2','Only Advance and Full plans; no 50% plan','Checkout shows two plan cards','Founder'],
+['A-3','Instant confirmation; no vendor accept step','Ticket appears right after payment; vendor gets an Acknowledge alert','Product lead'],
+['A-4','Cancellation: >48 h gateway fee only; 24-48 h 25%; <24 h or no-show 30%; vendor penalty 10%','Listing policy table, cancel quote sheet, vendor cancel-slot sheet','Founder, Lawyer'],
+['A-5','One free reschedule, at least 24 h before, within 90 days, same listing and mode','My Trips Reschedule action and its note','Founder, Lawyer'],
+['A-6','Affiliate fee 5% of value, only when boarded; 7-day last-scan attribution','Affiliate dashboard fee and referral states','Founder, CA'],
+['A-7','Vendor payout weekly on Wednesday; affiliate monthly by the 10th, minimum ₹500','Vendor ledger next-payout card; affiliate statement card','Founder, Finance'],
+['A-8','TCS on full value; TDS on gross including cash','Vendor ledger deduction lines','CA'],
+['A-9','Support hours 06:00 to 21:00 IST; SLAs per priority','Help screen and admin SLA timers','Ops lead'],
+['A-11','Mandatory documents per category','Vendor onboarding checklist; admin verification','Lawyer'],
+['A-12','Booking speed 90 s first time, 45 s returning','Design target for the traveller flow; analytics','Product lead'],
+['A-14','Launch hubs Alappuzha and Kochi; e-bikes in, jeeps and cabs out; stays enquiry only','Hub tabs, categories, Plan my trip','Founder']];
+document.getElementById('asm').innerHTML=A.map(a=>`<tr><td><span class="asm">${a[0]}</span></td><td>${esc(a[1])}</td><td>${esc(a[2])}</td><td>${esc(a[3])}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>

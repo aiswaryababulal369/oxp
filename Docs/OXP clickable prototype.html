@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OXP clickable prototype</title>
+<meta name="claude:search" content="Clickable high-fidelity prototype of OXP, a Kerala experience booking web app. Switch between traveller, vendor, admin and affiliate views to search and book a boat trip, pay, get a QR ticket, scan tickets, verify vendors, handle refunds and view affiliate earnings. Phone and desktop frames in plum and marigold, with an all-screens board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ch:#140A1F;--ch2:#22143A;--chl:#3A2A4D;--cht:#F3EEF8;--chm:#B8ADC4}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--ch);color:var(--cht);font:16px/1.5 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:14px max(3vw,16px);border-bottom:1px solid var(--chl);background:#1A0D2B}
+.top h1{font:800 20px/1 "Plus Jakarta Sans",sans-serif;margin:0}
+.top h1 span{color:#F2A900}
+.roles{display:flex;gap:6px;flex-wrap:wrap}
+.roles a{color:var(--cht);text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center;border:1px solid var(--chl)}
+.roles a[aria-current=page]{background:#F2A900;color:#1B1424;border-color:#F2A900}
+.top .sp{flex:1}
+.cb{background:transparent;color:var(--cht);border:1px solid var(--chl);border-radius:999px;padding:0 14px;min-height:44px;font:600 14px "Noto Sans",sans-serif;cursor:pointer}
+.wrap{display:grid;grid-template-columns:minmax(0,auto) minmax(0,340px);gap:28px;justify-content:center;padding:24px max(3vw,16px) 48px;align-items:start}
+.wrap.wide{grid-template-columns:minmax(0,1fr)}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.side{font-size:15px;color:var(--chm)}
+.side h2{font:700 22px/1.2 "Plus Jakarta Sans",sans-serif;color:var(--cht);margin:0 0 4px}
+.side .uc{color:#F2A900;font-weight:600;font-size:14px}
+.side p{margin:.6em 0}
+.side ol{padding-left:20px;margin:8px 0}
+.side li{margin:4px 0}
+.side li button{background:none;border:0;color:var(--cht);text-decoration:underline;font:15px "Noto Sans",sans-serif;cursor:pointer;padding:6px 0;text-align:left;min-height:32px}
+.side li button[aria-current=true]{color:#F2A900;font-weight:700;text-decoration:none}
+.side .box{border:1px solid var(--chl);border-radius:12px;padding:12px 14px;margin-top:14px;background:var(--ch2)}
+.phone{width:min(390px,100%);height:min(800px,calc(100vh - 120px));min-height:640px;border-radius:40px;border:10px solid #2E1F42;background:#2E1F42;box-shadow:0 30px 60px -20px #000;margin:0 auto;position:relative;overflow:hidden}
+.desk{width:100%;max-width:1240px;border-radius:14px;border:8px solid #2E1F42;background:#2E1F42;overflow:hidden;margin:0 auto;position:relative;min-height:640px}
+/* ===== App (light product UI) ===== */
+.app{--pr:#3D0066;--prh:#5B1A8C;--prt:#F1E8FA;--ac:#F2A900;--ink:#1B1424;--mu:#5E5468;--bg:#FAF8FC;--sf:#FFFFFF;--ln:#E4DEEA;--bd:#8C8496;--ok:#17663A;--okt:#E6F4EA;--er:#B42318;--ert:#FDECEA;--wa:#7A4B00;--wat:#FFF4D6;--in:#0B5C6B;--int:#E3F3F5;
+color-scheme:light;background:var(--bg);color:var(--ink);height:100%;display:flex;flex-direction:column;position:relative;font-size:16px;border-radius:30px;overflow:hidden}
+.desk .app{border-radius:6px;min-height:624px}
+.app h2,.app h3,.app .h{font-family:"Plus Jakarta Sans","Noto Sans",sans-serif;line-height:1.15;margin:0}
+.app h2{font-size:24px;font-weight:800}.app h3{font-size:18px;font-weight:700}
+.scr{flex:1;overflow-y:auto;overflow-x:hidden}
+.pad{padding:16px}
+.app p{margin:.4em 0}
+.mu{color:var(--mu)}.sm{font-size:14px}.xs{font-size:13px}
+.tb{display:flex;align-items:center;gap:8px;padding:10px 12px 10px 16px;background:var(--sf);border-bottom:1px solid var(--ln);min-height:60px}
+.tb .t{flex:1;font:700 17px/1.2 "Plus Jakarta Sans",sans-serif}
+.logo{font:800 26px/1 "Plus Jakarta Sans",sans-serif;color:var(--pr);letter-spacing:-.5px;flex:1}
+.logo i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ac);margin-left:2px}
+.ib{width:44px;height:44px;border-radius:12px;border:0;background:transparent;color:var(--pr);display:grid;place-items:center;cursor:pointer}
+.ib:hover{background:var(--prt)}
+.bn{display:flex;border-top:1px solid var(--ln);background:var(--sf)}
+.bn button{flex:1;border:0;background:none;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:600 13px "Noto Sans",sans-serif;color:var(--mu);cursor:pointer}
+.bn button[aria-current=page]{color:var(--pr)}
+.bn button[aria-current=page] svg{stroke:var(--pr)}
+button{font-family:inherit}
+.btn{font:700 16px/1.2 "Noto Sans",sans-serif;border-radius:12px;min-height:48px;padding:0 18px;border:2px solid transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.bp{background:var(--pr);color:#fff}.bp:hover{background:var(--prh)}
+.bs{background:var(--sf);border-color:var(--pr);color:var(--pr)}
+.bl{background:transparent;color:var(--pr);text-decoration:underline;padding:0 6px;font-weight:600}
+.bd{background:var(--er);color:#fff}
+.bk{background:var(--ac);color:#1B1424}
+.btn:disabled{background:var(--ln);color:var(--mu);border-color:var(--ln);cursor:not-allowed}
+.full{width:100%}
+.seg{display:flex;background:var(--prt);border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;border-radius:9px;min-height:40px;background:transparent;color:var(--pr);font:600 15px "Noto Sans",sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--pr);color:#fff}
+.pills{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
+.pills button{flex:none;border:1.5px solid var(--bd);border-radius:999px;background:var(--sf);color:var(--ink);min-height:44px;padding:0 14px;font:600 14px "Noto Sans",sans-serif;cursor:pointer}
+.pills button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.row{display:flex;gap:10px;align-items:center}
+.row>*{flex:1}
+.stk{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;overflow:hidden}
+.lc{display:block;width:100%;text-align:left;cursor:pointer;padding:0;font:inherit;color:inherit}
+.lc:hover{border-color:var(--bd)}
+.lc svg.art{display:block;width:100%;height:auto}
+.lc .b{padding:12px 14px 14px}
+.lc .tt{font:700 17px/1.25 "Plus Jakarta Sans",sans-serif;margin:0 0 4px}
+.price{font:800 18px/1 "Plus Jakarta Sans",sans-serif;font-variant-numeric:tabular-nums}
+.tag{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:3px 9px;font-size:13px;font-weight:600;white-space:nowrap}
+.t-pr{background:var(--prt);color:var(--pr)}.t-ok{background:var(--okt);color:var(--ok)}.t-er{background:var(--ert);color:var(--er)}.t-wa{background:var(--wat);color:var(--wa)}.t-in{background:var(--int);color:var(--in)}.t-mu{background:var(--bg);color:var(--mu);border:1px solid var(--ln)}
+.asm{display:inline-flex;align-items:center;border:1px dashed var(--wa);color:var(--wa);background:var(--wat);border-radius:6px;padding:1px 6px;font-size:13px;font-weight:600;white-space:nowrap;vertical-align:middle}
+.lab{font-weight:600;font-size:14px;display:block;margin-bottom:5px}
+.inp{font:16px "Noto Sans",sans-serif;border:1.5px solid var(--bd);border-radius:12px;padding:0 12px;width:100%;min-height:48px;background:var(--sf);color:var(--ink)}
+textarea.inp{padding:10px 12px;min-height:90px;resize:vertical}
+.inp[aria-invalid=true]{border:2px solid var(--er)}
+.err{color:var(--er);font-size:14px;margin-top:4px;font-weight:600}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:15px;cursor:pointer}
+.ck input{width:22px;height:22px;margin:1px 0 0;accent-color:#3D0066;flex:none}
+.dates{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.dates button{flex:none;width:62px;min-height:64px;border:1.5px solid var(--bd);border-radius:12px;background:var(--sf);color:var(--ink);cursor:pointer;font:600 13px/1.2 "Noto Sans",sans-serif}
+.dates button b{display:block;font:800 20px/1.1 "Plus Jakarta Sans",sans-serif}
+.dates button[aria-pressed=true]{background:var(--pr);color:#fff;border-color:var(--pr)}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slot{border:1.5px solid var(--bd);border-radius:12px;padding:8px 12px;min-height:56px;background:var(--sf);color:var(--ink);text-align:left;font:700 16px/1.25 "Noto Sans",sans-serif;cursor:pointer}
+.slot small{display:block;color:var(--mu);font-weight:400;font-size:13px}
+.slot[aria-pressed=true]{border:2px solid var(--pr);background:var(--prt)}
+.slot:disabled{cursor:not-allowed;background:var(--bg);color:var(--mu)}
+.stp{display:flex;align-items:center;justify-content:space-between;padding:8px 0}
+.stp .c{display:inline-flex;align-items:center;border:1.5px solid var(--bd);border-radius:12px;overflow:hidden}
+.stp .c button{width:48px;height:44px;border:0;background:var(--sf);color:var(--pr);font-size:22px;cursor:pointer}
+.stp .c button:disabled{color:var(--bd);cursor:not-allowed}
+.stp output{min-width:36px;text-align:center;font-weight:800;font-size:17px}
+.hint{background:var(--int);color:var(--in);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600}
+.warn{background:var(--wat);color:var(--wa);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600}
+.bad{background:var(--ert);color:var(--er);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600}
+.good{background:var(--okt);color:var(--ok);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600}
+.bar{position:sticky;bottom:0;background:var(--sf);border-top:1px solid var(--ln);padding:12px 16px;display:flex;gap:12px;align-items:center}
+.bar .tot{flex:1}
+.sec{padding:16px;border-top:8px solid var(--bg);background:var(--sf)}
+.sec h3{margin-bottom:8px}
+ul.ls{margin:0;padding-left:18px}ul.ls li{margin:3px 0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px}
+.kv dt{color:var(--mu)}.kv dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.kv .tl{border-top:1px solid var(--ln);padding-top:8px;font-weight:800}
+table.t{border-collapse:collapse;width:100%;font-size:14px}
+table.t th,table.t td{text-align:left;padding:8px;border-bottom:1px solid var(--ln);vertical-align:top}
+table.t th{font-size:13px;color:var(--mu);font-weight:600}
+table.t td.n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.t tr.on td{background:var(--prt);font-weight:700}
+.cd{background:var(--wat);color:var(--wa);padding:10px 16px;font-weight:700;font-size:14px;display:flex;gap:8px;align-items:center}
+.cd.low{background:var(--ert);color:var(--er)}
+.plan{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--bd);border-radius:14px;padding:12px;cursor:pointer}
+.plan:has(input:checked){border:2px solid var(--pr);background:var(--prt)}
+.plan input{width:22px;height:22px;accent-color:#3D0066;margin:2px 0 0}
+.plan .p{margin-left:auto;font:800 18px "Plus Jakarta Sans",sans-serif}
+.spin{width:56px;height:56px;border-radius:50%;border:5px solid var(--prt);border-top-color:var(--pr);animation:sp 1s linear infinite;margin:0 auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.tk{margin:16px;border-radius:20px;background:var(--sf);box-shadow:0 10px 30px -12px #3D006655;overflow:hidden}
+.tk .hd{background:var(--pr);color:#fff;padding:16px 18px}
+.tk .hd .h{font-size:19px;font-weight:800}
+.tk .pf{position:relative;border-top:2px dashed var(--ln);margin:0 14px}
+.tk .pf::before,.tk .pf::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--bg)}
+.tk .pf::before{left:-26px}.tk .pf::after{right:-26px}
+.qr{display:block;margin:14px auto 6px;width:200px;height:200px}
+.toast{position:absolute;left:16px;right:16px;bottom:80px;background:#1B1424;color:#fff;border-radius:12px;padding:12px 14px;font-size:14px;font-weight:600;z-index:20;box-shadow:0 10px 30px -10px #000}
+.desk .toast{left:auto;right:24px;bottom:24px;max-width:420px}
+.sheet{background:var(--sf);border-radius:20px 20px 0 0}
+/* vendor */
+.vh{background:#0B5C6B;color:#fff;padding:10px 12px 10px 16px;display:flex;gap:8px;align-items:center;min-height:60px}
+.vh .t{flex:1;font:700 16px/1.2 "Plus Jakarta Sans",sans-serif}
+.vh .t small{display:block;font:400 13px "Noto Sans",sans-serif;opacity:.9}
+.lang{display:flex;border:1.5px solid #fff;border-radius:10px;overflow:hidden}
+.lang button{border:0;background:transparent;color:#fff;min-height:40px;min-width:44px;padding:0 8px;font:700 14px "Noto Sans","Noto Sans Malayalam",sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:#0B5C6B}
+.ml,[lang=ml]{font-family:"Noto Sans Malayalam","Noto Sans",sans-serif}
+.big{min-height:60px;font-size:18px;border-radius:14px}
+.vs{border:1px solid var(--ln);border-radius:14px;background:var(--sf);padding:12px 14px}
+.vs .tm{font:800 22px/1 "Plus Jakarta Sans",sans-serif}
+.gl{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--ln);font-size:15px}
+.alert{position:absolute;inset:0;z-index:30;background:#3D0066;color:#fff;display:flex;flex-direction:column;padding:24px 20px;gap:14px}
+.alert .ring{width:96px;height:96px;border-radius:50%;background:#F2A900;display:grid;place-items:center;margin:20px auto 6px;animation:pl 1.2s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 #F2A900AA}70%{box-shadow:0 0 0 22px #F2A90000}100%{box-shadow:0 0 0 0 #F2A90000}}
+.alert .kv dt{color:#E9DDF5}.alert .kv dd{color:#fff}
+.vf{background:#141414;border-radius:18px;aspect-ratio:1/1;position:relative;display:grid;place-items:center;overflow:hidden}
+.vf .fr{width:62%;aspect-ratio:1;border-radius:16px;box-shadow:0 0 0 999px #00000080;outline:3px solid #F2A900}
+.vf .ln{position:absolute;left:19%;right:19%;height:2px;background:#F2A900;top:50%;animation:sc 2s ease-in-out infinite alternate}
+@keyframes sc{from{top:22%}to{top:78%}}
+.res{border-radius:16px;padding:16px;color:#fff}
+.res.g{background:#17663A}.res.a{background:#7A4B00}.res.r{background:#B42318}
+.res .h{font-size:22px;font-weight:800}
+.opt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt label{border:1.5px solid var(--bd);border-radius:12px;min-height:52px;display:flex;align-items:center;gap:8px;padding:0 12px;font-weight:600;font-size:15px;cursor:pointer;background:var(--sf)}
+.opt label:has(input:checked){border:2px solid var(--pr);background:var(--prt)}
+.opt input{width:20px;height:20px;accent-color:#3D0066}
+.sw{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer;min-height:44px}
+.sw input{width:20px;height:20px;accent-color:#F2A900}
+/* admin */
+.adm{display:grid;grid-template-columns:220px minmax(0,1fr);height:100%}
+@media(max-width:760px){.adm{grid-template-columns:1fr}.adm nav.sn{display:flex;overflow-x:auto;flex-direction:row}.adm nav.sn .g{display:none}}
+nav.sn{background:#1B1424;color:#E9DDF5;padding:14px 10px;display:flex;flex-direction:column;gap:2px}
+nav.sn .lg{font:800 22px "Plus Jakarta Sans",sans-serif;color:#fff;padding:4px 10px 14px}
+nav.sn .lg i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#F2A900;margin-left:2px}
+nav.sn .g{font-size:13px;color:#B8ADC4;padding:12px 10px 4px}
+nav.sn button{flex:none;border:0;background:transparent;color:#E9DDF5;text-align:left;min-height:40px;padding:0 10px;border-radius:8px;font:600 14px "Noto Sans",sans-serif;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:6px}
+nav.sn button[aria-current=page]{background:#F2A900;color:#1B1424}
+nav.sn button.off{color:#8F84A0;cursor:default}
+nav.sn .ct{background:#3D0066;color:#fff;border-radius:999px;font-size:12px;padding:1px 7px}
+.am{display:flex;flex-direction:column;min-height:0;overflow:auto;background:var(--bg)}
+.ah{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:14px 22px;background:var(--sf);border-bottom:1px solid var(--ln)}
+.ah h2{flex:1;font-size:22px}
+.ab{padding:18px 22px;display:grid;gap:18px}
+.two{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+.q{display:block;width:100%;text-align:left;border:1px solid var(--ln);background:var(--sf);border-radius:12px;padding:12px 14px;cursor:pointer;font:inherit;color:inherit;margin-bottom:8px}
+.q[aria-current=true]{border:2px solid var(--pr);background:var(--prt)}
+.pan{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:16px 18px}
+.doc{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--ln)}
+.thumb{width:64px;height:80px;border-radius:6px;background:repeating-linear-gradient(0deg,#E4DEEA 0 2px,#fff 2px 10px);border:1px solid var(--ln)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px}
+.kpi b{display:block;font:800 28px/1.1 "Plus Jakarta Sans",sans-serif;font-variant-numeric:tabular-nums}
+.kpi span{font-size:14px;color:var(--mu)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{position:relative;padding:0 0 14px 22px;font-size:15px}
+.tl li::before{content:"";position:absolute;left:4px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--pr)}
+.tl li::after{content:"";position:absolute;left:8px;top:18px;bottom:0;width:2px;background:var(--ln)}
+.tl li:last-child::after{display:none}
+.bars{display:grid;gap:8px}
+.br{display:grid;grid-template-columns:44px minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:14px}
+.br .tr{background:var(--bg);border-radius:6px;height:26px;position:relative;overflow:hidden}
+.br .tr i{position:absolute;left:0;top:0;bottom:0;background:var(--prt);border-right:2px solid var(--pr)}
+.br .tr em{position:absolute;left:0;top:7px;height:12px;background:var(--pr);border-radius:0 3px 3px 0}
+.scroll{overflow-x:auto}
+.modal{position:absolute;inset:0;background:#1B142499;z-index:25;display:grid;place-items:center;padding:16px}
+.modal .pan{max-width:560px;width:100%;max-height:100%;overflow:auto}
+/* board */
+.board{display:flex;flex-wrap:wrap;gap:30px 24px;justify-content:center;padding:24px max(3vw,16px) 60px}
+.board figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.board figcaption{font-size:14px;color:var(--chm)}
+.board figcaption b{color:var(--cht);font:700 16px "Plus Jakarta Sans",sans-serif;display:block}
+.board .phone{height:760px;min-height:0;pointer-events:none;width:360px}
+.board .dk{width:min(1100px,100%);pointer-events:none}
+.board .dk .desk{min-height:0;height:640px}
+.board h2{width:100%;font:800 28px "Plus Jakarta Sans",sans-serif;margin:20px 0 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+<h1>OXP <span>prototype</span></h1>
+<nav class="roles" aria-label="Role">
+<a href="#traveller" id="r-traveller">Traveller</a><a href="#vendor" id="r-vendor">Vendor</a><a href="#admin" id="r-admin">Admin</a><a href="#affiliate" id="r-affiliate">Affiliate</a><a href="#screens" id="r-screens">All screens</a>
+</nav>
+<span class="sp"></span>
+<button class="cb" id="reset" type="button">Restart prototype</button>
+</header>
+<main id="main"><p style="padding:24px">Loading prototype…</p></main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const inr2=n=>'₹'+n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const D0=new Date();
+const dt=o=>new Date(D0.getFullYear(),D0.getMonth(),D0.getDate()+o);
+const fd=(d,o)=>d.toLocaleDateString('en-IN',o||{weekday:'short',day:'numeric',month:'short'});
+const nowHr=D0.getHours()+D0.getMinutes()/60;
+const ic=(p,s=24,c='currentColor')=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const I={back:'<path d="M15 5l-7 7 7 7"/>',tk:'<path d="M4 7h16v3a2 2 0 000 4v3H4v-3a2 2 0 000-4z"/>',home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 0c0 2-2.5 2-2.5 4M12 17h.01"/>',scan:'<path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M7 12h10"/>',rup:'<path d="M7 5h10M7 9h10M9 5c5 0 5 8 0 8H7l7 7"/>',more:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',bell:'<path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 20h4"/>',ok:'<path d="M5 12l5 5 9-10"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',pin:'<path d="M12 21s7-6 7-12a7 7 0 00-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 4.5a3.5 3.5 0 010 7M18 14a6 6 0 014 6"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',off:'<path d="M3 3l18 18M8.5 16.5a5 5 0 017 0M5 13a10 10 0 015-2.7M19 13a10 10 0 00-3-2M12 20h.01"/>',cloud:'<path d="M7 17h10a4 4 0 000-8 6 6 0 00-11 2 3 3 0 001 6z"/><path d="M9 20l1-2M13 20l1-2"/>',sound:'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 010 6M19 6a8 8 0 010 12"/>',wa:'<path d="M4 20l1.5-4A8 8 0 1112 20a8 8 0 01-4-1z"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',dl:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'};
+
+/* ---------- drawn listing art ---------- */
+const ART={
+boat:`<defs><linearGradient id="gs1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B1A8C"/><stop offset="1" stop-color="#F4845F"/></linearGradient><linearGradient id="gw1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7B3B6E"/><stop offset="1" stop-color="#2A0F3A"/></linearGradient></defs><rect width="320" height="180" fill="url(#gs1)"/><circle cx="220" cy="104" r="26" fill="#F9C56B"/><rect y="108" width="320" height="72" fill="url(#gw1)"/><path d="M0 110 Q40 96 80 108 T160 106 T240 104 T320 108 V112 H0z" fill="#2A0F3A"/><g fill="#1E0A2C"><path d="M28 110 C30 70 34 50 40 30 C42 50 40 80 36 110z"/><path d="M40 32 c-18 2 -30 10 -36 18 c14 -6 26 -8 36 -12z M40 32 c16 -4 30 2 38 10 c-14 -4 -26 -6 -38 -6z M40 32 c-6 -10 -16 -16 -26 -18 c10 6 18 12 26 20z"/><path d="M280 110 C282 78 286 60 292 44 C294 62 292 88 288 110z"/><path d="M292 46 c-16 0 -26 8 -32 16 c12 -6 22 -8 32 -12z M292 46 c14 -4 24 2 30 10 c-10 -4 -20 -6 -30 -6z"/></g><path d="M70 140 Q160 156 250 132 L244 144 Q160 166 78 150z" fill="#140A1F"/><path d="M110 140 Q110 118 150 116 Q190 116 196 136" fill="#7A4B00"/><path d="M104 140 L200 136" stroke="#F2A900" stroke-width="3"/><path d="M80 160 Q160 172 240 156" stroke="#F9C56B" stroke-opacity=".5" stroke-width="2" fill="none"/>`,
+kayak:`<defs><linearGradient id="gs2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CDE7EA"/><stop offset="1" stop-color="#F9E3C2"/></linearGradient></defs><rect width="320" height="180" fill="url(#gs2)"/><path d="M0 92 Q80 80 160 90 T320 86 V180 H0z" fill="#3E8A86"/><rect y="104" width="320" height="76" fill="#0B5C6B"/><g fill="#2F6E57"><path d="M0 92 Q20 60 44 88z"/><path d="M250 88 Q280 50 310 86z"/></g><path d="M80 136 Q160 148 250 132 Q170 140 80 136z" fill="#F2A900" stroke="#7A4B00" stroke-width="2"/><circle cx="168" cy="118" r="7" fill="#1B1424"/><path d="M168 125 v10" stroke="#1B1424" stroke-width="5"/><path d="M130 112 L210 138" stroke="#1B1424" stroke-width="3"/><path d="M60 160 Q160 170 280 154" stroke="#CDE7EA" stroke-opacity=".5" stroke-width="2" fill="none"/>`,
+motor:`<rect width="320" height="180" fill="#9CD3DB"/><path d="M0 70 Q160 60 320 72 V180 H0z" fill="#0B5C6B"/><path d="M0 70 Q60 62 120 70z" fill="#2F6E57"/><path d="M200 70 Q260 58 320 70z" fill="#2F6E57"/><path d="M90 128 L230 128 L216 146 L104 146z" fill="#FFFFFF" stroke="#1B1424" stroke-width="2"/><rect x="132" y="110" width="58" height="18" rx="4" fill="#3D0066"/><path d="M230 132 Q260 138 290 134" stroke="#E3F3F5" stroke-width="3" fill="none"/><path d="M40 160 Q160 170 300 156" stroke="#E3F3F5" stroke-opacity=".6" stroke-width="2" fill="none"/>`,
+ebike:`<rect width="320" height="180" fill="#FCE3B0"/><rect y="130" width="320" height="50" fill="#8C6A4E"/><g stroke="#3D0066" stroke-width="3" fill="none"><path d="M30 130 L80 40 L130 130"/><path d="M80 40 L80 20 M50 76 L110 76 M40 104 L120 104"/></g><path d="M60 40 Q80 70 100 40" fill="#3D006622"/><rect x="170" y="70" width="110" height="60" fill="#E8C9A0"/><path d="M164 72 L225 44 L286 72z" fill="#B42318"/><rect x="214" y="96" width="22" height="34" fill="#5E5468"/><g stroke="#1B1424" stroke-width="4" fill="none"><circle cx="128" cy="148" r="16"/><circle cx="196" cy="148" r="16"/><path d="M128 148 L150 120 L184 120 L196 148 M150 120 L162 148 L184 120 M184 120 L180 108"/></g><rect x="156" y="118" width="20" height="8" rx="3" fill="#F2A900"/>`,
+village:`<rect width="320" height="180" fill="#F6E7C1"/><rect y="104" width="320" height="76" fill="#5E9E4A"/><g stroke="#3F7A31" stroke-width="2">${Array.from({length:14},(_,i)=>`<path d="M${i*24} 180 L${i*24+30} 110"/>`).join('')}</g><path d="M90 104 L150 64 L210 104z" fill="#8C5A2B"/><rect x="104" y="104" width="92" height="40" fill="#E8C9A0"/><rect x="140" y="116" width="20" height="28" fill="#5E5468"/><g fill="#2F6E57"><path d="M250 104 C252 70 256 52 262 36 C264 54 262 84 258 104z"/><path d="M262 38 c-16 2 -28 10 -34 18 c14 -6 24 -8 34 -12z M262 38 c16 -4 28 2 36 10 c-14 -4 -24 -6 -36 -6z"/></g>`};
+const art=(k,lab)=>`<svg class="art" viewBox="0 0 320 180" role="img" aria-label="${esc(lab)}">${ART[k]}</svg>`;
+
+/* ---------- data ---------- */
+const L=[
+{id:'shikara',hub:'Alappuzha',cat:'Boats',art:'boat',title:'Sunset shikara through Kuttanad canals',dur:120,cap:6,pp:2400,sp:650,modes:['PRIVATE','SHARED'],v:'Punnamada Boat Co.',addr:'Near Finishing Point, Punnamada, Alappuzha 688006',bp:'Finishing Point jetty, Punnamada',inc:['Covered shikara with cushioned seats','Life jacket for every guest','Tea and banana fritters at a canal-side stall'],times:['7:00 AM','10:00 AM','4:30 PM','6:30 PM'],hrs:[7,10,16.5,18.5]},
+{id:'kayak',hub:'Alappuzha',cat:'Kayak & canoe',art:'kayak',title:'Dawn kayak trail on narrow canals',dur:150,cap:8,pp:5600,sp:900,modes:['PRIVATE','SHARED'],v:'Kainakary Paddle Club',addr:'Kainakary jetty road, Alappuzha 688501',bp:'Kainakary jetty',inc:['Sit-on-top kayaks and paddles','Guide in a support kayak','Breakfast at a village home'],times:['6:00 AM','7:30 AM'],hrs:[6,7.5]},
+{id:'motor',hub:'Alappuzha',cat:'Boats',art:'motor',title:'Motor boat across Vembanad lake',dur:90,cap:10,pp:1800,sp:0,modes:['PRIVATE'],v:'Vembanad Lake Rides',addr:'Pallathuruthy, Alappuzha 688011',bp:'Pallathuruthy boat jetty',inc:['Covered motor boat with driver','Life jackets','Stop at a lakeside fish market'],times:['9:00 AM','11:00 AM','3:00 PM','5:00 PM'],hrs:[9,11,15,17]},
+{id:'ebike',hub:'Kochi',cat:'E-bikes',art:'ebike',title:'Fort Kochi heritage e-bike ride',dur:180,cap:6,pp:5400,sp:1100,modes:['PRIVATE','SHARED'],v:'Kochi Pedal Tours',addr:'Princess Street, Fort Kochi 682001',bp:'Vasco da Gama Square',inc:['Pedal-assist e-bike and helmet','Local guide','Fresh lime soda stop'],times:['7:00 AM','4:00 PM'],hrs:[7,16]},
+{id:'village',hub:'Kochi',cat:'Village experiences',art:'village',title:'Kumbalangi village and crab-farm walk',dur:240,cap:8,pp:3500,sp:0,modes:['PRIVATE'],v:'Kumbalangi Community Tourism',addr:'Kumbalangi village, Ernakulam 682007',bp:'Kumbalangi panchayat office',inc:['Walk through prawn and crab farms','Coir-making demonstration','Kerala lunch on a banana leaf'],times:['9:30 AM'],hrs:[9.5]}];
+const CATS=['All','Boats','Kayak & canoe','E-bikes','Village experiences'];
+const LB=id=>L.find(l=>l.id===id);
+const slotsFor=(l,d)=>l.times.map((t,i)=>{
+const seed=(l.id.length*7+d*13+i*5)%l.cap;
+let left=l.cap-seed,sm=seed===0?'OPEN':'SHARED';
+if(!l.modes.includes('SHARED')){sm=(d+i)%3===2?'PRIVATE':'OPEN';left=sm==='OPEN'?l.cap:0}
+const closed=d===0&&l.hrs[i]<nowHr+3;
+return{i,t,left,sm,closed,hr:l.hrs[i]}});
+const okSlot=(s,mode,g)=>!s.closed&&(mode==='PRIVATE'?s.sm==='OPEN':(s.sm!=='PRIVATE'&&s.left>=g));
+const val=(l,mode,g)=>mode==='PRIVATE'?l.pp:l.sp*g;
+const adv=V=>Math.min(V,Math.ceil(Math.max(V*.3,V*.2*1.18/(1-.0236))/10)*10);
+
+const ML={today:'ഇന്ന്',scan:'സ്കാൻ',money:'പണം',more:'കൂടുതൽ',confirmDay:'ഇന്നത്തെ ദിവസം സ്ഥിരീകരിക്കുക',dayOk:'ദിവസം സ്ഥിരീകരിച്ചു',sound:'ശബ്ദം ഓണാക്കാൻ ടാപ്പ് ചെയ്യുക',newB:'പുതിയ ബുക്കിംഗ്',ack:'കണ്ടു, ശരി',guests:'അതിഥികൾ',bal:'ബാക്കി തുക',valid:'ടിക്കറ്റ് ശരിയാണ്',already:'ഇതിനകം കയറി',invalid:'ഈ ടിക്കറ്റ് സാധുവല്ല',boarded:'കയറിയവർ',upi:'UPI വഴി ലഭിച്ചു',cash:'പണമായി ലഭിച്ചു',online:'ഓൺലൈനായി അടച്ചു',waived:'ഒഴിവാക്കി',done:'പൂർത്തിയായി',cancelSlot:'സ്ലോട്ട് റദ്ദാക്കുക',reason:'കാരണം',WEATHER:'കാലാവസ്ഥ',SAFETY:'സുരക്ഷ',BREAKDOWN:'യന്ത്രത്തകരാർ',OVERBOOKED:'അധിക ബുക്കിംഗ്',OTHER:'മറ്റുള്ളവ',next:'അടുത്ത പേയ്‌മെന്റ്',hold:'തടഞ്ഞുവച്ചു',offline:'ഓഫ്‌ലൈൻ',slots:'ഇന്നത്തെ സ്ലോട്ടുകൾ',enterRef:'ബുക്കിംഗ് നമ്പർ നൽകുക'};
+const EN={today:'Today',scan:'Scan',money:'Money',more:'More',confirmDay:'Confirm today\'s trips',dayOk:'Day confirmed',sound:'Tap to turn on booking sound',newB:'New booking',ack:'Got it',guests:'Guests',bal:'Balance due',valid:'Valid ticket',already:'Already boarded',invalid:'Ticket not valid',boarded:'Guests boarded',upi:'UPI received',cash:'Cash received',online:'Paid online',waived:'Waived',done:'Done',cancelSlot:'Cancel a slot',reason:'Reason',WEATHER:'Weather',SAFETY:'Safety',BREAKDOWN:'Breakdown',OVERBOOKED:'Overbooked',OTHER:'Other',next:'Next payout',hold:'On hold',offline:'Offline',slots:'Today\'s slots',enterRef:'Enter booking ref'};
+
+const fresh=()=>({role:'traveller',t:'explore',v:'today',a:'verify',f:'dash',
+hub:'Alappuzha',cat:'All',mode:'PRIVATE',dOff:1,lid:'shikara',slot:null,adults:2,minors:0,
+hold:null,verified:false,phone:'',otpSent:false,otp:'',otpErr:'',name:'',email:'',adult18:false,consent:false,mkt:false,plan:'ADVANCE',errs:{},payErr:'',
+bk:null,wx:null,wxPick:'refund',cReason:'Plans changed',helpTopic:'',
+lang:'en',sound:false,dayOk:false,offline:false,alert:false,alerted:false,scan:null,nb:2,balSt:'',vcSlot:1,vcReason:'WEATHER',vcDone:false,anjali:false,
+ver:{sel:'pbc',dec:{},st:{}},dsp:{sel:'d1',ev:false,dec:null},rf:{dec:{},bear:'OXP'},hb:{open:false,done:false},
+toast:''});
+let st=fresh();
+
+/* ---------- small builders ---------- */
+const seg=(act,opts,cur)=>`<div class="seg">${opts.map(([v,l])=>`<button type="button" data-a="${act}" data-v="${v}" aria-pressed="${v===cur}">${l}</button>`).join('')}</div>`;
+const stepper=(lab,key,min,max)=>`<div class="stp"><span><b>${lab}</b></span><span class="c"><button type="button" data-a="step" data-k="${key}" data-d="-1" aria-label="Fewer ${lab.toLowerCase()}" ${st[key]<=min?'disabled':''}>−</button><output aria-live="polite">${st[key]}</output><button type="button" data-a="step" data-k="${key}" data-d="1" aria-label="More ${lab.toLowerCase()}" ${st[key]>=max?'disabled':''}>+</button></span></div>`;
+const chip={CONFIRMED:['Confirmed','ok'],BOARDED:['Boarded','ok'],REFUND_PENDING:['Refund pending','in'],REFUNDED:['Refunded','in'],CANCELLED:['Cancelled','er'],VENDOR_CANCELLED:['Vendor cancelled','er'],COMPLETED:['Completed','pr'],SETTLED:['Settled','mu'],NO_SHOW:['No-show','er'],DISPUTED:['Disputed','wa']};
+const stc=s=>`<span class="tag t-${chip[s][1]}">${chip[s][0]}</span>`;
+const qr=txt=>{let h=0;for(const c of txt)h=(h*31+c.charCodeAt(0))>>>0;const n=25,r=[];const rnd=()=>{h^=h<<13;h>>>=0;h^=h>>17;h^=h<<5;h>>>=0;return h%100};
+const fin=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#1B1424"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#1B1424"/>`;
+for(let y=0;y<n;y++)for(let x=0;x<n;x++){if((x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16))continue;if(rnd()<46)r.push(`<rect x="${x}" y="${y}" width="1" height="1"/>`)}
+return `<svg class="qr" viewBox="-2 -2 29 29" role="img" aria-label="QR code for ticket ${esc(txt)}"><rect x="-2" y="-2" width="29" height="29" fill="#fff"/><g fill="#1B1424">${r.join('')}</g>${fin(0,0)}${fin(18,0)}${fin(0,18)}</svg>`};
+const cd=()=>{if(!st.hold)return'';const s=Math.max(0,Math.round((st.hold-Date.now())/1000));return `<div class="cd${s<120?' low':''}" role="timer" aria-live="${s<120?'assertive':'off'}">${ic(I.clock,18)}<span id="cdt">${s?`Slot held for ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}. We keep it while you pay.`:'Your hold has ended.'}</span></div>`};
+const tb=(title,back)=>`<div class="tb">${back?`<button class="ib" data-go="${back}" aria-label="Back">${ic(I.back)}</button>`:''}<span class="t">${title}</span></div>`;
+const tnav=cur=>`<nav class="bn" aria-label="Traveller">${[['explore','Explore',I.home],['trips','My Trips',I.tk],['help','Help',I.help]].map(([k,l,p])=>`<button data-go="t:${k}" ${cur===k?'aria-current="page"':''}>${ic(p)}${l}</button>`).join('')}</nav>`;
+const sel=()=>{const l=LB(st.lid);const g=st.adults+st.minors;const s=st.slot!=null?slotsFor(l,st.dOff)[st.slot]:null;return{l,g,s,V:val(l,st.mode,g),d:dt(st.dOff)}};
+
+/* ================= TRAVELLER ================= */
+const T={};
+T.explore=()=>{const d=dt(st.dOff);const ls=L.filter(l=>l.hub===st.hub&&(st.cat==='All'||l.cat===st.cat));
+return `<div class="tb"><span class="logo">oxp<i></i></span><button class="ib" data-go="t:trips" aria-label="My Trips">${ic(I.tk)}</button></div>
+<div class="scr"><div class="pad stk">
+<h2>Experiences in ${st.hub}</h2>
+${seg('hub',[['Alappuzha','Alappuzha'],['Kochi','Kochi']],st.hub)}
+<div class="pills" role="group" aria-label="Category">${CATS.map(c=>`<button type="button" data-a="cat" data-v="${c}" aria-pressed="${st.cat===c}">${c}</button>`).join('')}</div>
+<div class="row"><div><label class="lab" for="dsel">Date</label><select id="dsel" class="inp" data-b="dOff">${[0,1,2,3,4,5,6].map(o=>`<option value="${o}" ${o===st.dOff?'selected':''}>${o===0?'Today':o===1?'Tomorrow':fd(dt(o))}</option>`).join('')}</select></div>
+<div><span class="lab">Boat or seat</span>${seg('mode',[['PRIVATE','Private'],['SHARED','Shared']],st.mode)}</div></div>
+${ls.length?ls.map(l=>{const sl=slotsFor(l,st.dOff),g=st.mode==='SHARED'?1:1;const priv=!l.modes.includes('SHARED');const m=priv?'PRIVATE':st.mode;const n=sl.filter(s=>okSlot(s,m,1)).length;
+return `<button class="card lc" data-a="open" data-v="${l.id}">${art(l.art,l.title)}<div class="b"><p class="tt">${esc(l.title)}</p><p class="sm mu">${l.hub} · ${l.dur/60} h · ${esc(l.v)}</p>
+<div class="row" style="margin-top:8px"><span><span class="price">${inr(m==='PRIVATE'?l.pp:l.sp)}</span> <span class="sm mu">${m==='PRIVATE'?'per boat or group':'per seat'}</span></span>
+<span style="flex:none">${priv&&st.mode==='SHARED'?'<span class="tag t-mu">Private only</span>':n?`<span class="tag ${n<3?'t-wa':'t-ok'}">${n} slot${n>1?'s':''} left ${st.dOff<2?(st.dOff?'tomorrow':'today'):'on '+fd(d,{day:'numeric',month:'short'})}</span>`:'<span class="tag t-er">Sold out</span>'}</span></div></div></button>`}).join('')
+:`<div class="card pad"><h3>No experiences match</h3><p class="mu">Try another category or hub.</p><button class="btn bs" data-a="cat" data-v="All">Reset filters</button></div>`}
+<div class="card pad"><h3>Stays or a multi-day trip?</h3><p class="sm mu">Tell a local planner what you want and continue on WhatsApp.</p><button class="btn bs" data-a="toast" data-v="Plan my trip (Should) opens a short form, then WhatsApp.">Plan my trip</button></div>
+</div></div>${tnav('explore')}`};
+
+T.listing=()=>{const {l,g,s,V,d}=sel();const sl=slotsFor(l,st.dOff);const both=l.modes.length>1;const max=st.mode==='PRIVATE'?l.cap:Math.max(1,...sl.filter(x=>!x.closed&&x.sm!=='PRIVATE').map(x=>x.left),1);
+let hint='';if(both&&s&&!s.closed){const alt=st.mode==='PRIVATE'?l.sp*g:l.pp;const altOk=st.mode==='PRIVATE'?(s.sm!=='PRIVATE'&&s.left>=g):s.sm==='OPEN';if(altOk&&alt<V)hint=`<div class="hint" role="status">${st.mode==='PRIVATE'?`Shared seats cost ${inr(alt)} for your group of ${g}.`:`A private boat costs ${inr(alt)} for your group of ${g}.`}</div>`}
+const few=st.mode==='SHARED'&&s&&s.left<=g?`<div class="warn">Only ${s.left} seat${s.left>1?'s':''} left on this slot.</div>`:'';
+return `${tb('',`t:explore`)}<div class="scr">${art(l.art,l.title)}
+<div class="pad stk" style="background:var(--sf)"><h2>${esc(l.title)}</h2>
+<div class="row" style="flex-wrap:wrap;gap:6px">${['Verified vendor','Insured','Life jackets'].map(x=>`<span class="tag t-ok" style="flex:none">${ic(I.shield,14)}${x}</span>`).join('')}</div>
+<p class="sm mu">${l.dur/60} hours · up to ${l.cap} guests per ${l.cat==='E-bikes'?'group':l.cat==='Village experiences'?'group':'boat'} · by ${esc(l.v)}</p></div>
+<div class="sec stk"><h3>Pick a date and time</h3>
+<div class="dates" role="group" aria-label="Date">${[0,1,2,3,4,5,6].map(o=>{const x=dt(o);return `<button type="button" data-a="date" data-v="${o}" aria-pressed="${o===st.dOff}">${fd(x,{weekday:'short'})}<b>${x.getDate()}</b>${fd(x,{month:'short'})}</button>`}).join('')}</div>
+${both?seg('mode',[['PRIVATE',`Private ${inr(l.pp)}`],['SHARED',`Shared ${inr(l.sp)}/seat`]],st.mode):`<span class="tag t-mu">Private only · ${inr(l.pp)} per group</span>`}
+<div class="slots" role="group" aria-label="Time slot">${sl.map(x=>{const ok=okSlot(x,st.mode,g);const why=x.closed?'Closed':st.mode==='PRIVATE'?(x.sm==='OPEN'?'Whole boat':x.sm==='PRIVATE'?'Booked':'Shared seats only'):(x.sm==='PRIVATE'?'Booked private':x.left?`${x.left} seat${x.left>1?'s':''} left`:'Sold out');
+return `<button type="button" class="slot" data-a="slot" data-v="${x.i}" aria-pressed="${st.slot===x.i}" ${ok?'':'disabled'}>${x.t}<small>${why}</small></button>`}).join('')}</div>
+${stepper('Adults','adults',1,Math.min(max- st.minors,l.cap))}${stepper('Minors','minors',0,Math.max(0,Math.min(max,l.cap)-st.adults))}
+${few}${hint}</div>
+<div class="sec"><h3>What's included</h3><ul class="ls">${l.inc.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+<div class="sec stk"><h3>Boarding point</h3><div style="background:var(--int);border-radius:12px;height:120px;display:grid;place-items:center;color:var(--in);text-align:center" role="img" aria-label="Map placeholder">${ic(I.pin,32,'#0B5C6B')}<span class="sm">Map pin: ${esc(l.bp)}</span></div><p class="sm">${esc(l.bp)}. Arrive 15 minutes early.</p></div>
+<div class="sec"><h3>Seller</h3><p class="sm">${esc(l.v)} (sample legal name)<br>${esc(l.addr)}<br>Grievance contact: +91 555 010 2233</p></div>
+<div class="sec"><h3>Cancellation <span class="asm">Proposed · A-4</span></h3><table class="t"><tbody><tr><td>More than 48 h before</td><td class="n">Full refund less gateway fee</td></tr><tr><td>24 to 48 h before</td><td class="n">25% of value kept</td></tr><tr><td>Under 24 h or no-show</td><td class="n">30% of value kept</td></tr><tr><td>Vendor or weather cancels</td><td class="n">100% back, or swap</td></tr></tbody></table><p class="xs mu">One free reschedule up to 24 h before <span class="asm">A-5</span></p></div>
+<div style="height:8px"></div></div>
+<div class="bar"><div class="tot"><span class="price">${inr(V)}</span><div class="xs mu">${st.mode==='PRIVATE'?'Private, ':`${g} × ${inr(l.sp)}, `}${g} guest${g>1?'s':''} · taxes incl.</div></div><button class="btn bp" data-a="book" ${s?'':'disabled'}>Book</button></div>`};
+
+T.otp=()=>`${tb('Verify your phone','t:listing')}${cd()}<div class="scr"><div class="pad stk">
+<p>We send a 6-digit code by SMS. Your tickets and trips are saved to this number.</p>
+<div><label class="lab" for="ph">Mobile number</label><div class="row" style="gap:8px"><span class="inp" style="flex:0 0 64px;display:flex;align-items:center">+91</span><input id="ph" class="inp" inputmode="numeric" autocomplete="tel-national" maxlength="10" data-b="phone" value="${esc(st.phone)}" ${st.errs.phone?'aria-invalid="true" aria-describedby="phe"':''}></div>${st.errs.phone?`<div class="err" id="phe">${st.errs.phone}</div>`:''}</div>
+${st.otpSent?`<div><label class="lab" for="otp">6-digit code</label><input id="otp" class="inp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" data-b="otp" value="${esc(st.otp)}" style="letter-spacing:8px;font-size:22px;font-weight:700" ${st.otpErr?'aria-invalid="true" aria-describedby="otpe"':''}>${st.otpErr?`<div class="err" id="otpe">${st.otpErr}</div>`:''}
+<div class="row xs mu" style="margin-top:6px"><span>Resend in 0:30 · 3 sends per 15 min</span><button class="btn bl" style="flex:none;min-height:44px" data-a="fillotp">Fill from SMS (demo)</button></div></div>
+<button class="btn bp full" data-a="verify">Verify and continue</button><button class="btn bl" data-a="chgph">Change number</button>`
+:`<button class="btn bp full" data-a="sendotp">Send code</button><p class="xs mu">Not an Indian number? We'll send the code by email instead.</p>`}
+</div></div>`;
+
+T.checkout=()=>{const {l,g,s,V,d}=sel();const a=adv(V);const due=st.plan==='ADVANCE'?a:V;const e=st.errs;
+if(st.hold&&st.hold<Date.now())return `${tb('Checkout','t:listing')}<div class="scr"><div class="pad stk"><div class="bad">Your 10-minute hold ended and the slot went back on sale.</div><p>We can try to hold ${s.t} on ${fd(d)} again.</p><button class="btn bp full" data-a="rehold">Hold this slot again</button><button class="btn bs full" data-go="t:listing">Pick another time</button></div></div>`;
+const f=(id,lab,k,type,ac)=>`<div><label class="lab" for="${id}">${lab}</label><input id="${id}" class="inp" type="${type}" autocomplete="${ac}" data-b="${k}" value="${esc(st[k])}" ${e[k]?`aria-invalid="true" aria-describedby="${id}e"`:''}>${e[k]?`<div class="err" id="${id}e">${e[k]}</div>`:''}</div>`;
+return `${tb('Checkout','t:listing')}${cd()}<div class="scr"><div class="pad stk">
+${st.payErr?`<div class="bad" role="alert">${st.payErr}</div>`:''}
+<div class="card pad" style="display:flex;gap:12px;align-items:center"><div style="width:84px;flex:none;border-radius:10px;overflow:hidden">${art(l.art,'')}</div><div><b>${esc(l.title)}</b><div class="sm mu">${fd(d)} · ${s.t} · ${st.mode==='PRIVATE'?'Private':'Shared'}</div><div class="sm mu">${st.adults} adult${st.adults>1?'s':''}${st.minors?`, ${st.minors} minor${st.minors>1?'s':''}`:''}</div></div></div>
+<h3>Lead traveller</h3>
+<div class="good">${ic(I.ok,16)} +91 ${esc(st.phone||'98470 11223')} verified</div>
+${f('nm','Full name','name','text','name')}${f('em','Email for receipt and invoice','email','email','email')}
+<label class="ck"><input type="checkbox" data-b="adult18" ${st.adult18?'checked':''}><span>I am 18 or older and I'm booking for this group.</span></label>${e.adult18?`<div class="err">${e.adult18}</div>`:''}
+<label class="ck"><input type="checkbox" data-b="consent" ${st.consent?'checked':''}><span>I agree to the booking terms and privacy notice (v3), including sharing my first name and phone with the host on the trip day.</span></label>${e.consent?`<div class="err">${e.consent}</div>`:''}
+<label class="ck"><input type="checkbox" data-b="mkt" ${st.mkt?'checked':''}><span class="mu">Send me offers on WhatsApp (optional)</span></label>
+<h3>How much to pay now</h3>
+<label class="plan"><input type="radio" name="plan" data-b="plan" value="ADVANCE" ${st.plan==='ADVANCE'?'checked':''}><span><b>Advance</b> <span class="asm">Proposed · A-1</span><br><span class="sm mu">Pay ${inr(V-a)} to the host at the jetty, by UPI or cash</span></span><span class="p">${inr(a)}</span></label>
+<label class="plan"><input type="radio" name="plan" data-b="plan" value="FULL" ${st.plan==='FULL'?'checked':''}><span><b>Full</b><br><span class="sm mu">Nothing to pay on the day</span></span><span class="p">${inr(V)}</span></label>
+<dl class="kv"><dt>Booking value</dt><dd>${inr(V)}</dd><dt>Pay now</dt><dd>${inr(due)}</dd><dt>Balance at venue</dt><dd>${inr(V-due)}</dd><dt>Booking fee</dt><dd>₹0</dd><dt class="tl">Total</dt><dd class="tl">${inr(V)}</dd></dl>
+<p class="xs mu">Prices include taxes. Advance is the larger of 30% or the platform's cost, rounded up to ₹10.</p>
+</div></div><div class="bar"><button class="btn bk full big" data-a="pay">Pay ${inr(due)}</button></div>`};
+
+T.gateway=()=>{const {V}=sel();const due=st.plan==='ADVANCE'?adv(V):V;return `<div class="scr" style="background:#1B142499;display:flex;flex-direction:column;justify-content:flex-end">
+<div class="sheet pad stk"><div class="row"><h3>Secure payment</h3><span class="tag t-mu" style="flex:none">Test gateway</span></div>
+<p class="xs mu">Stand-in for the payment provider's own checkout. On phones it opens UPI apps directly.</p>
+<div class="price" style="font-size:30px">${inr(due)}</div>
+<div class="opt" style="grid-template-columns:1fr">${['UPI app','Card','Netbanking'].map((x,i)=>`<label><input type="radio" name="pm" ${i?'':'checked'}>${x}</label>`).join('')}</div>
+<button class="btn bp full" data-a="paid">Pay (simulate success)</button><button class="btn bs full" data-a="payfail">Simulate failed payment</button></div></div>`};
+
+T.confirming=()=>`<div class="scr" style="display:grid;place-items:center"><div class="pad" style="text-align:center"><div class="spin" aria-hidden="true"></div><h2 style="margin-top:20px">Confirming your booking</h2><p class="mu" role="status" aria-live="polite">Payment received. This usually takes a few seconds. If it takes longer, we'll send your ticket on WhatsApp.</p></div></div>`;
+
+const bkCard=b=>{const l=LB(b.lid);return `<b>${esc(l.title)}</b><div class="sm mu">${fd(dt(b.dOff))} · ${b.t} · ${b.mode==='PRIVATE'?'Private':'Shared'} · ${b.g} guest${b.g>1?'s':''}</div>`};
+T.ticket=()=>{const b=st.bk;if(!b)return T.trips();const l=LB(b.lid);return `${tb('Your ticket','t:trips')}<div class="scr">
+<div class="pad" style="padding-bottom:0"><div class="good" role="status">${ic(I.ok,16)} You're booked. Ticket saved on this phone for offline use.</div></div>
+<div class="tk"><div class="hd"><div class="h">${esc(l.title)}</div><div class="sm">${fd(dt(b.dOff),{weekday:'long',day:'numeric',month:'long'})} · ${b.t}</div></div>
+<div style="padding:4px 18px 12px;text-align:center">${b.status==='CONFIRMED'?qr(b.ref+'v'+b.ver):'<p class="bad" style="margin-top:14px">This ticket is no longer valid.</p>'}<div class="h" style="font-size:20px;font-weight:800;letter-spacing:1px">${b.ref}</div><div class="xs mu">Ticket version ${b.ver} · show this at boarding</div></div>
+<div class="pf"></div>
+<div style="padding:14px 18px"><dl class="kv"><dt>Status</dt><dd>${stc(b.status)}</dd><dt>Guests</dt><dd>${b.adults} adult${b.adults>1?'s':''}${b.minors?`, ${b.minors} minor${b.minors>1?'s':''}`:''}</dd><dt>Mode</dt><dd>${b.mode==='PRIVATE'?'Private boat':'Shared seats'}</dd><dt>Boarding</dt><dd>${esc(l.bp)}</dd><dt>Host phone</dt><dd>+91 555 010 4477</dd><dt>Paid online</dt><dd>${inr(b.paid)}</dd><dt class="tl">Balance at venue</dt><dd class="tl" style="color:var(--wa)">${inr(b.V-b.paid)}</dd></dl></div></div>
+<div class="pad stk" style="padding-top:0"><div class="row" style="flex-wrap:wrap;gap:6px"><span class="tag t-in" style="flex:none">${ic(I.wa,14)} Sent on WhatsApp</span><span class="tag t-in" style="flex:none">${ic(I.mail,14)} Emailed with receipt</span></div>
+<div class="row"><button class="btn bs" data-a="toast" data-v="Opens Google Maps at the boarding point.">${ic(I.pin,18)}Directions</button><button class="btn bs" data-a="toast" data-v="Adds the trip to your phone calendar.">Add to calendar</button></div>
+<button class="btn bp full" data-go="t:trips">See My Trips</button></div></div>`};
+
+const WX={ref:'OXP-ALP-4R7W2D',lid:'kayak',dOff:1,t:'7:30 AM',mode:'SHARED',g:2,paid:540,V:1800,dl:'7:30 PM today'};
+T.trips=()=>{const b=st.bk;return `${tb('My Trips')}<div class="scr"><div class="pad stk">
+<h3>Needs your answer</h3>
+${st.wx?`<div class="card pad">${bkCard(WX)}<p class="sm">${st.wx==='refund'?`${stc('REFUND_PENDING')} Full refund of ${inr(WX.paid)} on its way. Usually 5 to 7 working days.`:`${stc('CONFIRMED')} Moved to ${esc(st.wx)}. No extra cost.`}</p></div>`:
+`<div class="card" style="border:2px solid var(--er)"><div class="pad stk">${bkCard(WX)}<div class="bad">${ic(I.cloud,16)} Cancelled by the host for weather. Choose a full refund or another slot by ${WX.dl}.</div><button class="btn bp" data-go="t:weather">Choose refund or new slot</button></div></div>`}
+<h3>Upcoming</h3>
+${b?`<div class="card pad stk"><div class="row"><div>${bkCard({...b,g:b.adults+b.minors})}</div><span style="flex:none">${stc(b.status)}</span></div>
+${b.status==='CONFIRMED'?`<div class="row"><button class="btn bp" data-go="t:ticket">${ic(I.tk,18)}Ticket</button><button class="btn bs" data-a="toast" data-v="Reschedule: pick a new slot of this listing, see the price difference, confirm. Allowed once, at least 24 h before (A-5).">Reschedule</button></div><div class="row"><button class="btn bs" data-go="t:cancel">Cancel</button><button class="btn bs" data-go="t:help">Help</button></div>${b.V>b.paid?`<p class="xs mu">Balance ${inr(b.V-b.paid)} at venue. Pay it online is coming soon (Should).</p>`:''}`:`<p class="sm">${b.refund>0?`Refund of ${inr(b.refund)} on its way. Usually 5 to 7 working days.`:'No refund is due under the policy for this time band.'}</p>`}</div>`
+:`<div class="card pad"><p class="mu">No upcoming trips on this phone yet.</p><button class="btn bs" data-go="t:explore">Explore experiences</button></div>`}
+<h3>Past</h3>
+<div class="card pad stk"><div class="row"><div>${bkCard({lid:'ebike',dOff:-9,t:'7:00 AM',mode:'SHARED',g:2})}</div><span style="flex:none">${stc('COMPLETED')}</span></div><div class="row"><button class="btn bs" data-a="toast" data-v="Review (Should): 1 to 5 stars and a note, within 30 days of the trip.">Write a review</button><button class="btn bs" data-a="toast" data-v="Downloads receipt and tax invoice PDF.">${ic(I.dl,18)}Invoice</button></div></div>
+<p class="xs mu">Bookings shown are samples.</p></div></div>${tnav('trips')}`};
+
+T.cancel=()=>{const b=st.bk;const l=LB(b.lid);const start=new Date(dt(b.dOff).getTime()+b.hr*3600e3);const h=(start-Date.now())/3600e3;
+const band=h>48?0:h>24?1:2;const fee=band===0?Math.round(b.paid*.0236):Math.round(b.V*(band===1?.25:.3));const ref=Math.max(0,b.paid-fee);
+return `${tb('Cancel booking','t:trips')}<div class="scr"><div class="pad stk">
+<div class="card pad">${bkCard({...b,g:b.adults+b.minors})}<div class="xs mu">${b.ref}</div></div>
+<p>Your trip starts in about <b>${Math.max(0,Math.round(h))} hours</b>.</p>
+<table class="t"><thead><tr><th>When you cancel <span class="asm">A-4</span></th><th class="n">We keep</th></tr></thead><tbody>
+${[['More than 48 h before','Gateway fee only'],['24 to 48 h before',`25% = ${inr(b.V*.25)}`],['Under 24 h',`30% = ${inr(b.V*.3)}`]].map((r,i)=>`<tr class="${i===band?'on':''}"><td>${r[0]}${i===band?' (now)':''}</td><td class="n">${r[1]}</td></tr>`).join('')}</tbody></table>
+<dl class="kv"><dt>You paid online</dt><dd>${inr(b.paid)}</dd><dt>Cancellation fee</dt><dd>− ${inr(Math.min(fee,b.paid))}</dd><dt class="tl">Refund to your account</dt><dd class="tl">${inr(ref)}</dd></dl>
+${ref===0?'<div class="warn">The fee is more than you paid, so no refund is due. We will not ask you for more.</div>':''}
+<div><label class="lab" for="cr">Reason</label><select id="cr" class="inp" data-b="cReason">${['Plans changed','Found another option','Weather worries','Health','Other'].map(x=>`<option ${x===st.cReason?'selected':''}>${x}</option>`).join('')}</select></div>
+<p class="xs mu">This quote is valid for 5 minutes.</p>
+<button class="btn bd full" data-a="docancel" data-v="${ref}">Cancel and refund ${inr(ref)}</button><button class="btn bs full" data-go="t:trips">Keep my booking</button></div></div>`};
+
+T.weather=()=>{const subs=[['Same kayak trail, '+fd(dt(3))+', 7:30 AM','Kainakary Paddle Club'],['Sunset shikara, shared seats, '+fd(dt(1))+', 4:30 PM','Punnamada Boat Co.'],['Motor boat across Vembanad, '+fd(dt(2))+', 9:00 AM','Vembanad Lake Rides']];
+return `${tb('Weather cancellation','t:trips')}<div class="scr"><div class="pad stk">
+<div class="card pad">${bkCard(WX)}<div class="xs mu">${WX.ref}</div></div>
+<div class="bad">${ic(I.cloud,16)} Hub staff stopped boats on Vembanad for heavy rain. No fault of yours.</div>
+<p>Pick one by <b>${WX.dl}</b>. If we don't hear from you, we refund you in full.</p>
+<div class="opt" style="grid-template-columns:1fr">
+<label><input type="radio" name="wx" data-b="wxPick" value="refund" ${st.wxPick==='refund'?'checked':''}><span>Full refund of ${inr(WX.paid)}<br><span class="xs mu">Including the gateway fee</span></span></label>
+${subs.map(s=>`<label><input type="radio" name="wx" data-b="wxPick" value="${esc(s[0])}" ${st.wxPick===s[0]?'checked':''}><span>${esc(s[0])}<br><span class="xs mu">${esc(s[1])} · no extra cost</span></span></label>`).join('')}</div>
+<button class="btn bp full" data-a="wxgo">Confirm my choice</button></div></div>`};
+
+T.help=()=>`${tb('Help','t:trips')}<div class="scr"><div class="pad stk">
+<p>Support is open 06:00 to 21:00 every day <span class="asm">A-9</span>.${st.bk?` About booking <b>${st.bk.ref}</b>.`:''}</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="lab">What do you need help with?</legend><div class="opt" style="grid-template-columns:1fr">
+${['Payment','Change my booking','Problem on the trip','No-show challenge','Not as described','Something else'].map(x=>`<label><input type="radio" name="ht" data-b="helpTopic" value="${x}" ${st.helpTopic===x?'checked':''}>${x}</label>`).join('')}</div></fieldset>
+${['No-show challenge','Not as described'].includes(st.helpTopic)?'<div class="hint">This opens a dispute. We hold the host\'s payout and ask both sides for evidence. Open for 48 hours after the trip.</div>':''}
+<div><label class="lab" for="hm">Tell us more</label><textarea id="hm" class="inp"></textarea></div>
+<button class="btn bp full" data-a="helpgo" ${st.helpTopic?'':'disabled'}>Send</button>
+<p class="sm mu">Urgent on the day? Call the hub desk: +91 555 010 9000</p></div></div>${tnav('help')}`;
+
+/* ================= VENDOR ================= */
+const t=k=>st.lang==='ml'?`<span lang="ml">${ML[k]}</span>`:EN[k];
+const VS=()=>[
+{t:'7:00 AM',hr:7,a:'Shikara #04',m:'Private',cap:6,bk:[{n:'Rahul S.',g:4,ref:'OXP-ALP-2D8K4Q',bal:1680,st:'BOARDED'}]},
+{t:'4:30 PM',hr:16.5,a:'Shikara #04',m:'Shared',cap:6,bk:[{n:'Anjali M.',g:2,ref:'OXP-ALP-5N3V8R',bal:910,st:st.anjali?'BOARDED':'CONFIRMED'},{n:'Thomas K.',g:3,ref:'OXP-ALP-8C1J6T',bal:1370,st:'CONFIRMED'}]},
+{t:'6:30 PM',hr:18.5,a:'Shikara #07',m:'Private',cap:6,bk:st.vcDone?[]:[{n:'Meera P.',g:5,ref:'OXP-ALP-6Q2X9B',bal:1680,st:'CONFIRMED'}],cx:st.vcDone}];
+const vh=()=>`<div class="vh"><span class="t">Punnamada Boat Co.<small>${st.offline?`${ic(I.off,12,'#fff')} ${st.lang==='ml'?ML.offline:'Offline'} · check-in phone`:'Online · Alappuzha hub'}</small></span><div class="lang" role="group" aria-label="Language"><button data-a="lang" data-v="en" aria-pressed="${st.lang==='en'}">EN</button><button data-a="lang" data-v="ml" aria-pressed="${st.lang==='ml'}" lang="ml">മല</button></div></div>`;
+const vnav=cur=>`<nav class="bn" aria-label="Vendor">${[['today','today',I.home],['scan','scan',I.scan],['ledger','money',I.rup],['more','more',I.more]].map(([k,l,p])=>`<button data-go="v:${k}" ${cur===k?'aria-current="page"':''}>${ic(p)}${t(l)}</button>`).join('')}</nav>`;
+const alertOv=()=>{if(!st.alert)return'';const b=st.bk;const l=b?LB(b.lid):LB('shikara');const x=b?{ref:b.ref,when:fd(dt(b.dOff))+' · '+b.t,m:b.mode==='PRIVATE'?'Private':'Shared',g:b.adults+b.minors,paid:b.paid,bal:b.V-b.paid}:{ref:'OXP-ALP-3T9F2K',when:fd(dt(1))+' · 4:30 PM',m:'Shared',g:2,paid:390,bal:910};
+return `<div class="alert" role="alertdialog" aria-modal="true" aria-labelledby="alh"><div class="ring">${ic(I.bell,48,'#1B1424')}</div><h2 id="alh" style="text-align:center;color:#fff">${t('newB')}</h2>
+<p style="text-align:center;font-size:20px;font-weight:700;margin:0">${esc(l.title)}</p><dl class="kv" style="font-size:17px"><dt>Ref</dt><dd>${x.ref}</dd><dt>When</dt><dd>${x.when}</dd><dt>${t('guests')}</dt><dd>${x.g} · ${x.m}</dd><dt>Advance paid</dt><dd>${inr(x.paid)}</dd><dt>${t('bal')}</dt><dd>${inr(x.bal)}</dd></dl>
+<p class="sm" style="color:#E9DDF5;text-align:center">Already confirmed and paid. No accept step <span class="asm" style="background:#FFF4D6">A-3</span></p><span style="flex:1"></span><button class="btn bk full big" data-a="ack">${t('ack')}</button></div>`};
+const V={};
+V.today=()=>{const s=VS();return `${vh()}<div class="scr"><div class="pad stk">
+${st.sound?`<div class="good">${ic(I.sound,16)} Booking sound on</div>`:`<button class="btn bs full" data-a="sound">${ic(I.sound,20)}${t('sound')}</button>`}
+<div class="row"><h2 style="flex:2">${t('today')}, ${fd(D0,{day:'numeric',month:'short'})}</h2><label class="sw" style="flex:none"><input type="checkbox" data-b="offline" ${st.offline?'checked':''}>${t('offline')} demo</label></div>
+${st.dayOk?`<div class="good">${ic(I.ok,16)} ${t('dayOk')} · hub can see it</div>`:`<button class="btn bp full big" data-a="dayok">${t('confirmDay')}</button><p class="xs mu" style="margin-top:-4px">Reminder at 8:00; hub sees unconfirmed slots from 9:00.</p>`}
+<div class="row"><button class="btn bk big" data-go="v:scan">${ic(I.scan,22)}${t('scan')}</button><button class="btn bs big" data-a="newbk">${ic(I.bell,20)}Simulate booking</button></div>
+<h3>${t('slots')}</h3>
+${s.map(x=>{const g=x.bk.reduce((a,b)=>a+b.g,0),bd=x.bk.filter(b=>b.st==='BOARDED').reduce((a,b)=>a+b.g,0);const past=x.hr<nowHr;
+return `<div class="vs"><div class="row"><span class="tm" style="flex:none">${x.t}</span><span class="sm mu">${x.a} · ${x.m}</span>${x.cx?'<span class="tag t-er" style="flex:none">Cancelled</span>':`<span class="tag ${bd===g&&g?'t-ok':'t-pr'}" style="flex:none">${bd}/${g} ${st.lang==='ml'?'<span lang="ml">കയറി</span>':'boarded'}</span>`}</div>
+${x.bk.map(b=>`<div class="gl"><span><b>${b.n}</b> · ${b.g} ${st.lang==='ml'?'<span lang="ml">പേർ</span>':'guests'}</span><span>${b.st==='BOARDED'?stc('BOARDED'):`${t('bal')} ${inr(b.bal)}`}</span></div>`).join('')}
+${x.cx?'<p class="sm mu">Guests notified. They can pick a refund or another slot.</p>':`<p class="xs mu" style="margin:6px 0 0">${ic(I.dl,12)} Manifest saved ${past?'':'· updates every 5 min from 1 h before'}</p>`}</div>`}).join('')}
+</div></div>${vnav('today')}${alertOv()}`};
+V.scan=()=>{const r=st.scan;return `${vh()}<div class="scr"><div class="pad stk">
+${!r?`<div class="vf" role="img" aria-label="Camera viewfinder"><div class="fr"></div><div class="ln"></div></div>
+<p class="sm mu" style="text-align:center">Point at the guest's QR. Demo: pick what the camera reads.</p>
+<div class="stk" style="gap:8px"><button class="btn bp" data-a="scan" data-v="g">Valid ticket (Anjali M.)</button><button class="btn bs" data-a="scan" data-v="a">Already boarded (Rahul S.)</button><button class="btn bs" data-a="scan" data-v="r">Old ticket after reschedule</button></div>
+<div><label class="lab" for="mref">${t('enterRef')}</label><div class="row"><input id="mref" class="inp" placeholder="OXP-ALP-" style="flex:2"><button class="btn bs" data-a="scan" data-v="g">Check</button></div></div>`
+:r==='g'?`<div class="res g" role="status"><div class="h">${ic(I.ok,26,'#fff')} ${t('valid')}</div><p style="font-size:18px;margin:6px 0 0"><b>Anjali M.</b> · 2 ${st.lang==='ml'?'<span lang="ml">പേർ</span>':'guests'} · 4:30 PM shared</p><p class="sm" style="margin:0">OXP-ALP-5N3V8R · v1${st.offline?' · saved offline, will sync':''}</p></div>
+<div class="stp"><b>${t('boarded')}</b><span class="c"><button data-a="nb" data-d="-1" aria-label="Fewer boarded" ${st.nb<=1?'disabled':''}>−</button><output aria-live="polite">${st.nb}</output><button data-a="nb" data-d="1" aria-label="More boarded" ${st.nb>=2?'disabled':''}>+</button></span></div>
+<div class="row"><span class="sm mu">${t('bal')}</span><span class="price" style="flex:none">${inr(910)}</span></div>
+<fieldset style="border:0;padding:0;margin:0"><legend class="lab">How was the balance paid?</legend><div class="opt">${[['UPI','upi'],['CASH','cash'],['ONLINE','online'],['WAIVED','waived']].map(([v,k])=>`<label><input type="radio" name="bs" data-b="balSt" value="${v}" ${st.balSt===v?'checked':''} ${v==='ONLINE'?'disabled':''}>${t(k)}</label>`).join('')}</div></fieldset>
+${st.balSt==='WAIVED'?'<div><label class="lab" for="wr">Why waived?</label><input id="wr" class="inp"></div>':''}
+<button class="btn bp full big" data-a="scandone" ${st.balSt?'':'disabled'}>${t('done')}</button><button class="btn bl" data-a="toast" data-v="No-show unlocks 15 minutes after start (listing grace) until 2 h after the end.">Mark no-show instead</button>`
+:r==='a'?`<div class="res a" role="alert"><div class="h">${t('already')}</div><p style="margin:6px 0 0">Rahul S. · OXP-ALP-2D8K4Q<br>First scanned 6:41 AM on Rajan's phone. Do not board again.</p></div><button class="btn bp full big" data-a="scan" data-v="">Scan next</button>`
+:`<div class="res r" role="alert"><div class="h">${ic(I.x,26,'#fff')} ${t('invalid')}</div><p style="margin:6px 0 0">This QR is version 1. The booking was rescheduled and has a new ticket. Ask the guest to open the latest ticket in My Trips.</p></div><button class="btn bp full big" data-a="scan" data-v="">Scan next</button>`}
+</div></div>${vnav('scan')}${alertOv()}`};
+V.more=()=>`${vh()}<div class="scr"><div class="pad stk"><h2>${t('more')}</h2>
+<button class="btn bs full" data-go="v:vcancel">${t('cancelSlot')}</button>
+${['Calendar and blocks','Boats and listings','Documents (2 expire in 60 days)','Staff logins','Help'].map(x=>`<button class="btn bs full" data-a="toast" data-v="${x}: designed in the screen inventory, not clickable in this prototype.">${x}</button>`).join('')}
+</div></div>${vnav('more')}${alertOv()}`;
+V.vcancel=()=>{const pen=!['WEATHER','SAFETY'].includes(st.vcReason);return `${vh()}<div class="scr"><div class="pad stk"><div class="row"><button class="ib" style="flex:none" data-go="v:more" aria-label="Back">${ic(I.back)}</button><h2 style="flex:5">${t('cancelSlot')}</h2></div>
+<div class="vs"><div class="row"><span class="tm" style="flex:none">6:30 PM</span><span class="sm mu">Shikara #07 · Private</span></div><div class="gl"><span><b>Meera P.</b> · 5 guests</span><span>${inr(2400)}</span></div></div>
+<fieldset style="border:0;padding:0;margin:0"><legend class="lab">${t('reason')}</legend><div class="opt">${['WEATHER','SAFETY','BREAKDOWN','OVERBOOKED','OTHER'].map(v=>`<label><input type="radio" name="vr" data-b="vcReason" value="${v}" ${st.vcReason===v?'checked':''}>${t(v)}</label>`).join('')}</div></fieldset>
+${pen?`<div class="warn">A penalty of 10% (${inr(240)}) goes on your ledger <span class="asm">A-4</span>. Hub staff can waive it with a reason.</div>`:'<div class="good">No penalty for weather or safety. Guests get a full refund or a new slot.</div>'}
+<button class="btn bs full" data-a="toast" data-v="Photo upload opens the file picker.">Add a photo (optional)</button>
+<button class="btn bd full big" data-a="vcgo">${t('cancelSlot')}</button></div></div>${vnav('more')}${alertOv()}`};
+const LED=[['OXP-ALP-2D8K4Q','Private shikara',2400,'Paid'],['OXP-ALP-9P4M1Z','Shared, 2 seats',1300,'Paid'],['OXP-ALP-7J5R3W','Private shikara',2400,'Paid'],['OXP-ALP-1B6N8H','Shared, 3 seats',1950,'On hold']];
+const ln=V=>{const a=adv(V),c=V*.2,g=c*.18,tc=V*.005,td=V*.001;return{a,c,g,tc,td,n:a-c-g-tc-td}};
+V.ledger=()=>{let w=(3-D0.getDay()+7)%7||7;const nw=dt(w);const rows=LED.map(r=>({r,x:ln(r[2])}));const net=rows.filter(o=>o.r[3]!=='On hold').reduce((s,o)=>s+o.x.n,0);
+return `${vh()}<div class="scr"><div class="pad stk"><h2>${t('money')}</h2>
+<div class="card pad" style="background:#0B5C6B;color:#fff;border:0"><div class="sm">${t('next')} · ${fd(nw,{weekday:'long',day:'numeric',month:'short'})} <span class="asm">A-7</span></div><div class="price" style="font-size:34px;margin:6px 0">${inr2(net)}</div><div class="sm">Week ${fd(dt(-13),{day:'numeric',month:'short'})} to ${fd(dt(-7),{day:'numeric',month:'short'})} · to HDFC ••4821</div></div>
+<p class="sm">You collect the balance at the jetty, so OXP sends you the advance it collected minus commission and taxes.</p>
+${rows.map(({r,x})=>`<details class="vs"><summary style="cursor:pointer;min-height:44px;display:flex;gap:8px;align-items:center;justify-content:space-between"><span><b>${r[0]}</b><br><span class="xs mu">${r[1]} · value ${inr(r[2])}</span></span>${r[3]==='On hold'?`<span class="tag t-wa">${t('hold')}</span>`:`<b>${inr2(x.n)}</b>`}</summary>
+<dl class="kv sm" style="margin-top:8px"><dt>Advance OXP collected</dt><dd>${inr2(x.a)}</dd><dt>You collected at jetty</dt><dd>${inr2(r[2]-x.a)}</dd><dt>Commission 20%</dt><dd>− ${inr2(x.c)}</dd><dt>GST on commission 18%</dt><dd>− ${inr2(x.g)}</dd><dt>TCS 0.5% <span class="asm">A-8</span></dt><dd>− ${inr2(x.tc)}</dd><dt>TDS 0.1%</dt><dd>− ${inr2(x.td)}</dd><dt class="tl">Net from OXP</dt><dd class="tl">${inr2(x.n)}</dd></dl>${r[3]==='On hold'?'<p class="warn" style="margin-top:8px">Held: guest opened a dispute. Released when support decides.</p>':''}</details>`).join('')}
+<div class="row"><button class="btn bs" data-a="toast" data-v="Weekly statement PDF download.">Statement PDF</button><button class="btn bs" data-a="toast" data-v="CSV export of all lines.">CSV</button></div>
+<p class="xs mu">Sample figures. Rates are the proposed defaults and are set in config.</p></div></div>${vnav('ledger')}${alertOv()}`};
+
+/* ================= ADMIN ================= */
+const AP=[
+{id:'pbc',name:'Punnamada Boat Co.',k:'Vendor',cat:'Boats · Alappuzha',ago:'2 days ago',sla:'1 day 4 h left',slt:'ok',pan:'ABCPK••••F',gst:'32ABCPK••••F1Z5',bank:'Verified by penny drop · HDFC ••4821',docs:[['Boat registration',-400,1800],['Survey certificate',-280,85],['Insurance',-250,110],['Operator registration',-300,800]]},
+{id:'kpt',name:'Kochi Pedal Tours',k:'Vendor',cat:'E-bikes · Kochi',ago:'4 days ago',sla:'Overdue 3 h',slt:'er',pan:'AAKFK••••Q',gst:'Not registered',bank:'Verified by penny drop · SBI ••0917',docs:[['Trade licence',-200,165],['Insurance',-368,-3]]},
+{id:'lvh',name:'Lake View Homestay',k:'Affiliate',cat:'Standees · Alappuzha',ago:'today',sla:'3 days left',slt:'ok',pan:'BQZPL••••M',gst:'32BQZPL••••M1Z2',bank:'Verified by penny drop · Federal ••3390',docs:[['PAN card',-900,null],['Cancelled cheque',-10,null]]}];
+const anav=cur=>{const it=[['g','Operations'],['hub','Live hub board',2],['bk','Bookings'],['dsp','Tickets and disputes',2],['g','Supply'],['verify','Verification',3],['cat','Catalogue'],['pol','Commission and policy'],['g','Finance'],['refunds','Refund approvals',2],['rec','Reconciliation'],['pay','Payout runs'],['tax','Tax reports'],['g','Admin'],['aff','Affiliates'],['ntf','Notifications'],['usr','Users and roles']];
+return `<nav class="sn" aria-label="Admin"><div class="lg">oxp<i></i> <span style="font-size:13px;font-weight:600;color:#B8ADC4">admin</span></div>${it.map(([k,l,c])=>k==='g'?`<div class="g">${l}</div>`:['hub','dsp','verify','refunds'].includes(k)?`<button data-go="a:${k}" ${cur===k?'aria-current="page"':''}>${l}${c?`<span class="ct">${c}</span>`:''}</button>`:`<button class="off" data-a="toast" data-v="${l}: in the screen inventory, not clickable in this prototype.">${l}</button>`).join('')}</nav>`};
+const ah=(title,extra='')=>`<div class="ah"><h2>${title}</h2>${extra}<span class="tag t-mu">Signed in: staff user · TOTP on</span></div>`;
+const A={};
+A.verify=()=>{const ap=AP.find(a=>a.id===st.ver.sel);const dec=st.ver.dec[ap.id]||{};const sts=st.ver.st[ap.id];const allOk=ap.docs.every((d,i)=>dec[i]==='ok');
+return `<div class="adm">${anav('verify')}<div class="am">${ah('Verification queue','<span class="sm mu">SLA 3 business days</span>')}<div class="ab"><div class="two">
+<div><h3 style="margin-bottom:10px">Waiting (oldest first)</h3>${AP.map(a=>`<button class="q" data-a="vsel" data-v="${a.id}" aria-current="${a.id===ap.id}"><div class="row"><b>${a.name}</b><span class="tag ${a.k==='Vendor'?'t-in':'t-wa'}" style="flex:none">${a.k}</span></div><div class="sm mu">${a.cat} · submitted ${a.ago}</div><div class="row" style="margin-top:6px">${st.ver.st[a.id]?`<span class="tag ${st.ver.st[a.id]==='Verified'?'t-ok':'t-er'}" style="flex:none">${st.ver.st[a.id]}</span>`:`<span class="tag t-${a.slt}" style="flex:none">${a.sla}</span>`}</div></button>`).join('')}</div>
+<div class="pan stk"><div class="row"><h3>${ap.name}</h3>${sts?`<span class="tag ${sts==='Verified'?'t-ok':'t-er'}" style="flex:none">${sts}</span>`:''}</div>
+<dl class="kv" style="grid-template-columns:auto 1fr"><dt>Type</dt><dd style="text-align:left">${ap.k} · ${ap.cat}</dd><dt>PAN</dt><dd style="text-align:left">${ap.pan} · format valid</dd><dt>GSTIN</dt><dd style="text-align:left">${ap.gst}</dd><dt>Bank</dt><dd style="text-align:left">${ap.bank}</dd><dt>Agreement</dt><dd style="text-align:left">E-signed by OTP, version 2</dd></dl>
+<h3>Documents</h3>${ap.docs.map((d,i)=>{const exp=d[2]!=null&&d[2]<0;const soon=d[2]!=null&&d[2]>=0&&d[2]<=90;const dc=dec[i];
+return `<div class="doc"><div class="thumb" role="img" aria-label="Document preview"></div><div><b>${d[0]}</b><div class="sm mu">Issued ${fd(dt(d[1]),{day:'numeric',month:'short',year:'numeric'})}${d[2]!=null?` · expires ${fd(dt(d[2]),{day:'numeric',month:'short',year:'numeric'})}`:''}</div>${exp?'<div class="err">Expired. Cannot approve; return it.</div>':soon?'<div class="sm" style="color:var(--wa);font-weight:600">Expires within 90 days; reminders start at 30</div>':''}</div>
+<div class="row" style="gap:6px">${dc?`<span class="tag ${dc==='ok'?'t-ok':'t-er'}">${dc==='ok'?'Approved':'Returned'}</span><button class="btn bl" data-a="vdoc" data-v="${i}" data-d="">Undo</button>`:`<button class="btn bs" data-a="vdoc" data-v="${i}" data-d="ret">Return</button><button class="btn bp" data-a="vdoc" data-v="${i}" data-d="ok" ${exp?'disabled':''}>Approve</button>`}</div></div>`}).join('')}
+${Object.values(dec).includes('ret')?`<div><label class="lab" for="rr">Reason sent to the ${ap.k.toLowerCase()}</label><select id="rr" class="inp"><option>Document expired; upload the renewed one</option><option>Image unreadable; upload a clearer scan</option><option>Name does not match the PAN</option></select></div>`:''}
+<div class="row" style="justify-content:flex-end;flex-wrap:wrap">${sts?'':`<button class="btn bs" style="flex:none" data-a="vret" ${Object.values(dec).includes('ret')?'':'disabled'}>Return application</button><button class="btn bp" style="flex:none" data-a="vok" ${allOk?'':'disabled'}>Approve ${ap.k.toLowerCase()}</button>`}</div>
+${!allOk&&!sts?'<p class="xs mu" style="text-align:right">Approve each document first. Expired documents block approval.</p>':''}</div></div></div></div></div>`};
+
+A.dsp=()=>{const d=st.dsp;return `<div class="adm">${anav('dsp')}<div class="am">${ah('Tickets and disputes')}<div class="ab"><div class="two">
+<div><h3 style="margin-bottom:10px">Queue by SLA</h3>
+<button class="q" aria-current="true"><div class="row"><b>No-show challenge</b><span class="tag t-er" style="flex:none">P1 · 1 h 40 m</span></div><div class="sm mu">OXP-KOC-3M8Q2P · Kochi</div>${d.dec?`<span class="tag t-ok">Resolved</span>`:''}</button>
+<button class="q" data-a="toast" data-v="Not as described: same layout, evidence from both sides."><div class="row"><b>Not as described</b><span class="tag t-wa" style="flex:none">P2 · 6 h</span></div><div class="sm mu">OXP-ALP-9H4T1C · Alappuzha</div></button>
+<button class="q" data-a="toast" data-v="Payment question: general ticket, no dispute."><div class="row"><b>Payment question</b><span class="tag t-mu" style="flex:none">P3 · 20 h</span></div><div class="sm mu">General</div></button></div>
+<div class="pan stk"><div class="row"><h3>No-show challenge · OXP-KOC-3M8Q2P</h3><span style="flex:none">${stc(d.dec?(d.dec==='up'?'REFUND_PENDING':'COMPLETED'):'DISPUTED')}</span></div>
+<p class="sm">Fort Kochi heritage e-bike ride · Kochi Pedal Tours · 2 guests shared · value ${inr(2200)} · paid online ${inr(660)} · vendor payout line on hold</p>
+<ul class="tl"><li>Booked and paid advance, 3 days before</li><li>Slot started 4:00 PM; no QR scan from either vendor phone</li><li>Vendor marked No-show at 4:21 PM with a photo of the empty meeting point</li><li>Guest disputed 6:05 PM: "We were at Vasco da Gama Square at 3:55, nobody came. Called the host twice." Call log screenshot attached</li>${d.ev?'<li>Evidence requested from vendor; 24 h timer running</li>':''}</ul>
+${d.dec?`<div class="good">${d.dec==='up'?`Upheld. Refund of ${inr(660)} queued to the guest; vendor line reversed.`:'Rejected. No-show stands; payout line released.'}</div>`:
+`<div class="hint">Policy: if upheld, the guest gets everything paid online back (${inr(660)}). Anything above that needs Finance approval.</div>
+<div><label class="lab" for="dn">Decision note (audited)</label><textarea id="dn" class="inp">Host's GPS log shows the e-bikes at Princess Street, not the meeting point.</textarea></div>
+<div class="row" style="flex-wrap:wrap;justify-content:flex-end"><button class="btn bs" style="flex:none" data-a="dev" ${d.ev?'disabled':''}>Request vendor evidence</button><button class="btn bs" style="flex:none" data-a="ddec" data-v="rej">Reject</button><button class="btn bp" style="flex:none" data-a="ddec" data-v="up">Uphold and refund ${inr(660)}</button></div>
+<button class="btn bl" style="align-self:flex-end" data-go="a:refunds">Goodwill above policy? Send to Finance</button>`}
+</div></div></div></div></div>`};
+
+A.refunds=()=>{const dc=st.rf.dec;return `<div class="adm">${anav('refunds')}<div class="am">${ah('Refund approvals','<span class="sm mu">Finance · maker and checker must differ</span>')}<div class="ab">
+<div class="kpis"><div class="kpi"><b>2</b><span>Waiting approval</span></div><div class="kpi"><b>1</b><span>Needs manual payout</span></div><div class="kpi"><b>${inr(18450)}</b><span>Refunded this week</span></div><div class="kpi"><b>0</b><span>Gateway mismatches</span></div></div>
+<div class="pan stk"><div class="row"><h3>Exceptional refund · OXP-ALP-9H4T1C</h3><span style="flex:none">${dc.a?`<span class="tag ${dc.a==='ok'?'t-ok':'t-er'}">${dc.a==='ok'?'Approved, queued':'Rejected'}</span>`:'<span class="tag t-wa">Waiting</span>'}</span></div>
+<p class="sm">Requested by Support (staff user B) · Motor boat engine failed mid-trip; guests returned after 30 of 90 minutes. Policy refund ${inr(540)} already sent. Support asks a further ${inr(1260)} goodwill.</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="lab">Who bears the extra ${inr(1260)}?</legend><div class="opt" style="grid-template-columns:repeat(3,minmax(0,1fr))">${['OXP','Vendor','Split 50/50'].map(x=>`<label><input type="radio" name="bear" data-b="rf.bear" value="${x}" ${st.rf.bear===x?'checked':''}>${x}</label>`).join('')}</div></fieldset>
+${dc.a?'':`<div class="row" style="justify-content:flex-end"><button class="btn bs" style="flex:none" data-a="rfd" data-k="a" data-v="no">Reject with note</button><button class="btn bp" style="flex:none" data-a="rfd" data-k="a" data-v="ok">Approve ${inr(1260)}</button></div>`}</div>
+<div class="pan stk"><div class="row"><h3>Refund failed twice · OXP-KOC-2W5E7Y</h3><span style="flex:none">${dc.b?'<span class="tag t-ok">UPI payout sent</span>':'<span class="tag t-er">Needs manual</span>'}</span></div>
+<p class="sm">Card issuer rejected the refund (closed card). Guest was asked for a UPI ID by WhatsApp and replied.</p>
+<div class="row" style="flex-wrap:wrap"><div style="flex:2"><label class="lab" for="upi">Guest UPI ID</label><input id="upi" class="inp" value="guest.sample@okbank"></div><div style="flex:1"><label class="lab" for="amt">Amount</label><input id="amt" class="inp" value="₹1,320" readonly></div></div>
+${dc.b?'':`<div class="row" style="justify-content:flex-end"><button class="btn bp" style="flex:none" data-a="rfd" data-k="b" data-v="ok">Send manual payout</button></div>`}</div>
+<div class="pan"><h3>Recent refunds</h3><div class="scroll"><table class="t"><thead><tr><th>Booking</th><th>Reason</th><th>Status</th><th class="n">Amount</th></tr></thead><tbody>
+${[['OXP-ALP-4R7W2D','Weather stop, guest chose refund','REFUND_PENDING',540],['OXP-KOC-8D3L1P','Guest cancel, 24 to 48 h band','REFUNDED',120],['OXP-ALP-6Z9K2V','Guest cancel, more than 48 h','REFUNDED',2343],['OXP-ALP-3S7H4F','Double payment, second refunded','REFUNDED',720]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${stc(r[2])}</td><td class="n">${inr(r[3])}</td></tr>`).join('')}</tbody></table></div></div>
+</div></div></div>`};
+
+A.hub=()=>{const h=st.hb;const rows=[['7:00 AM','Punnamada Boat Co.','Shikara #04','Confirmed','4/4','—'],['9:00 AM','Vembanad Lake Rides','Motor boat 2','Confirmed','6/8','Missing balance status'],['10:00 AM','Punnamada Boat Co.','Shikara #04','Confirmed','5/5','—'],['3:00 PM','Vembanad Lake Rides','Motor boat 1','Unconfirmed','0/7','—'],['4:30 PM','Punnamada Boat Co.','Shikara #04','Confirmed',`${st.anjali?2:0}/5`,'—'],['6:30 PM','Punnamada Boat Co.','Shikara #07',st.vcDone?'Vendor cancelled':'Confirmed','0/5','—']];
+return `<div class="adm">${anav('hub')}<div class="am">${ah('Alappuzha · live board','<span class="sm mu">Refreshes every 30 s</span>')}<div class="ab">
+<div class="kpis"><div class="kpi"><b>14</b><span>Slots today</span></div><div class="kpi"><b>1</b><span>Unconfirmed vendors</span></div><div class="kpi"><b>${h.done?27:41}</b><span>Guests booked</span></div><div class="kpi"><b>19</b><span>Boarded so far</span></div><div class="kpi"><b>2</b><span>Exceptions</span></div></div>
+${h.done?'<div class="good">Weather stop active: Vembanad north, 2:00 to 6:00 PM. 5 bookings cancelled, guests choosing refund or swap. No vendor penalty.</div>':`<div class="row" style="justify-content:flex-end"><button class="btn bd" style="flex:none" data-a="hubopen">${ic(I.cloud,18)}Declare weather or safety stop</button></div>`}
+<div class="pan"><h3>Today's slots</h3><div class="scroll"><table class="t"><thead><tr><th>Time</th><th>Vendor</th><th>Asset</th><th>Day status</th><th class="n">Boarded</th><th>Exception</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td><span class="tag ${r[3]==='Confirmed'?'t-ok':r[3]==='Unconfirmed'?'t-wa':'t-er'}">${r[3]}</span></td><td class="n">${r[4]}</td><td>${r[5]==='—'?'—':`<span class="tag t-wa">${r[5]}</span>`}</td></tr>`).join('')}</tbody></table></div></div>
+<div class="pan"><h3>Exceptions</h3><div class="gl"><span><b>Duplicate scan</b> · OXP-ALP-2D8K4Q scanned on 2 phones, first wins</span><button class="btn bs" data-a="toast" data-v="Acknowledged with a note (audited).">Acknowledge</button></div><div class="gl"><span><b>Missing balance status</b> · Motor boat 2, 9:00 AM</span><button class="btn bs" data-a="toast" data-v="Calls the vendor via masked number.">Call vendor</button></div></div>
+</div>
+${h.open?`<div class="modal"><div class="pan stk" role="dialog" aria-modal="true" aria-labelledby="wsh"><h3 id="wsh">Weather or safety stop</h3>
+<div class="row" style="flex-wrap:wrap"><div><label class="lab" for="wa">Area</label><select id="wa" class="inp"><option>Vembanad north</option><option>Punnamada lake</option><option>Whole hub</option></select></div><div><label class="lab" for="ww">Window</label><select id="ww" class="inp"><option>2:00 PM to 6:00 PM</option><option>Rest of today</option></select></div></div>
+<div><span class="lab">Reason</span>${seg('noop',[['W','Weather'],['S','Safety']],'W')}</div>
+<p><b>Preview:</b> 5 bookings, 14 guests will be cancelled with a full refund or swap offer.</p>
+<ul class="ls sm"><li>1 booking already boarded is excluded</li><li>1 booking starts within 30 min: flagged for a phone call</li><li>No vendor penalty for weather or safety</li></ul>
+<div class="row" style="justify-content:flex-end"><button class="btn bs" style="flex:none" data-a="hubclose">Back</button><button class="btn bd" style="flex:none" data-a="hubgo">Stop and notify 5 bookings</button></div></div></div>`:''}
+</div></div>`};
+
+/* ================= AFFILIATE ================= */
+const F={};
+F.dash=()=>{const mo=[[-5,48,6],[-4,61,7],[-3,77,9],[-2,95,12],[-1,118,15],[0,142,18]];const mx=150;
+const refs=[['OXP-ALP-7K****','Sunset shikara',2400,'Pending','wa'],['OXP-ALP-5N****','Sunset shikara',1300,'Earned','ok'],['OXP-ALP-4R****','Kayak trail',1800,'Cancelled, no fee','mu'],['OXP-KOC-9D****','E-bike ride',2200,'Earned','ok'],['OXP-ALP-1C****','Motor boat',1800,'Clawed back (dispute)','er']];
+return `<div class="am" style="height:100%"><div class="ah"><span class="logo" style="flex:none;font-size:22px">oxp<i></i></span><h2>Lake View Homestay</h2><span class="tag t-wa">Affiliate · read only</span></div><div class="ab">
+<div class="kpis"><div class="kpi"><b>142</b><span>QR scans this month</span></div><div class="kpi"><b>18</b><span>Bookings</span></div><div class="kpi"><b>12.7%</b><span>Scan to booking</span></div><div class="kpi"><b>${inr(1250)}</b><span>Pending fees</span></div><div class="kpi"><b>${inr(4860)}</b><span>Earned, to be paid</span></div><div class="kpi"><b>${inr(13240)}</b><span>Paid so far</span></div></div>
+<div class="two" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+<div class="pan"><h3>Scans and bookings by month</h3><p class="sm mu">Light bar: scans. Dark line: bookings (×5 to share the scale).</p><div class="bars">${mo.map(m=>`<div class="br"><span>${fd(new Date(D0.getFullYear(),D0.getMonth()+m[0],1),{month:'short'})}</span><span class="tr" role="img" aria-label="${m[1]} scans, ${m[2]} bookings"><i style="width:${m[1]/mx*100}%"></i><em style="width:${m[2]*5/mx*100}%"></em></span><span class="sm"><b>${m[1]}</b> / ${m[2]}</span></div>`).join('')}</div></div>
+<div class="pan stk"><h3>Next payout</h3><p class="price" style="font-size:30px;margin:0">${inr(4860)}</p><p class="sm">Statement on 1 ${fd(dt(31),{month:'short'})}. Upload your GST invoice by the 5th; we pay by the 10th if earned fees are ₹500 or more <span class="asm">A-7</span>. TDS is deducted and shown on the statement.</p>
+<p class="sm">Fee is 5% of booking value, earned only when the guest boards <span class="asm">A-6</span>. A scan counts for 7 days on the guest's phone.</p></div></div>
+<div class="pan"><h3>Standees</h3><div class="scroll"><table class="t"><thead><tr><th>Standee</th><th>Code</th><th class="n">Scans</th><th class="n">Bookings</th><th class="n">Earned</th></tr></thead><tbody><tr><td>Reception desk</td><td>LVH-01</td><td class="n">96</td><td class="n">13</td><td class="n">${inr(3510)}</td></tr><tr><td>Pool deck</td><td>LVH-02</td><td class="n">46</td><td class="n">5</td><td class="n">${inr(1350)}</td></tr></tbody></table></div></div>
+<div class="pan"><h3>Referrals this month</h3><p class="sm mu">Booking refs are masked; guest names and phones are never shown.</p><div class="scroll"><table class="t"><thead><tr><th>Booking</th><th>Experience</th><th class="n">Value</th><th>Fee status</th><th class="n">Fee</th></tr></thead><tbody>${refs.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="n">${inr(r[2])}</td><td><span class="tag t-${r[4]}">${r[3]}</span></td><td class="n">${r[4]==='mu'||r[4]==='er'?'₹0':inr(r[2]*.05)}</td></tr>`).join('')}</tbody></table></div>
+<button class="btn bl" data-a="toast" data-v="Attribution dispute (Should): submit a booking ref and evidence within 30 days.">Think a booking is missing?</button></div>
+<p class="xs mu">Sample figures.</p></div></div>`};
+
+/* ---------- meta for side panel ---------- */
+const META={
+'traveller':{scr:[['explore','Explore','UC-T01','Hub tabs, category pills, date (tomorrow by default) and Private/Shared. Cards show the price for the chosen mode and slots left.'],['listing','Listing and slot','UC-T02','Live slots per mode, guest steppers capped by seats, live total and the cheaper-mode hint. Seller and grievance details and the cancellation table sit below the fold.'],['otp','Phone OTP','UC-T03, UC-T04','Book creates a 10-minute hold, then OTP. Countdown stays visible and turns red under 2 minutes.'],['checkout','Checkout','UC-T05','Consents are never pre-ticked. Plan choice shows pay-now vs balance at venue before the Pay button.'],['gateway','Payment','UC-T05','Neutral stand-in for the gateway. Try the failure path: the hold survives and you can retry.'],['confirming','Confirming','UC-SYS1','Polls the booking every 2 s for up to 60 s; status is announced to screen readers.'],['ticket','Ticket','UC-T06','QR shown at once and cached for offline. Balance at venue in warning colour.'],['trips','My Trips','UC-T07','Action-needed bookings first, then upcoming and past.'],['cancel','Cancel quote','UC-T09','Band is computed from the real time to start; the table highlights it.'],['weather','Weather choice','UC-T10','Full refund or up to 3 substitutes, with a deadline; no answer means refund.'],['help','Help and dispute','UC-T11','Dispute topics explain the payout hold and the 48-hour window.']],
+flow:'Explore → open Sunset shikara → pick a slot → Book → Send code → Fill from SMS → Verify → fill name and email, tick both boxes → Pay → Pay (simulate success) → Ticket → My Trips → Cancel, or answer the weather card.'},
+'vendor':{scr:[['today','Today','UC-V03, UC-V05','Big Confirm button, sound opt-in (browsers need one tap), slots with boarded counts, manifest status. Switch EN / മല at the top.'],['scan','Scan','UC-V06 to UC-V08','Green, amber or red results with reasons; guests boarded and how the balance was paid. Manual ref entry for accessibility.'],['ledger','Money','UC-V12','Next Wednesday payout and per-booking lines explaining every deduction.'],['more','More','—','Entry to other vendor areas.'],['vcancel','Cancel a slot','UC-V10','Penalty note changes with the reason before the vendor commits.']],
+flow:'Tap the sound button → Confirm today\'s trips → Simulate booking (if you booked as the traveller it shows that booking) → Got it → Scan → Valid ticket → set balance → Done → Money. Try Malayalam with മല.'},
+'admin':{scr:[['verify','Verification','UC-A01','Per-document approve or return; an expired insurance blocks Kochi Pedal Tours.'],['hub','Live hub board','UC-A03, UC-A04','Exceptions and a weather stop with a preview before anything is cancelled.'],['dsp','Tickets and disputes','UC-A05','Timeline of evidence and a policy-bounded decision.'],['refunds','Refund approvals','UC-A06, UC-SYS2','Finance approves goodwill above policy and handles failed refunds by UPI.']],
+flow:'Verification → approve each Punnamada document → Approve vendor. Then Kochi Pedal Tours: return the expired insurance. Tickets and disputes → decide. Refund approvals → approve. Live hub board → declare a weather stop.'},
+'affiliate':{scr:[['dash','Dashboard','UC-F03, UC-F04','Read-only: scans, bookings, conversion, fee states, standees and masked referrals.']],flow:'Read only. Scan the fee states in the referrals table and the payout rules.'}};
+const KEY={traveller:'t',vendor:'v',admin:'a',affiliate:'f'};
+const REG={t:T,v:V,a:A,f:F};
+
+/* ---------- render ---------- */
+const frame=(role,html)=>role==='admin'||role==='affiliate'?`<div class="desk"><div class="app">${html}</div></div>`:`<div class="phone"><div class="app">${html}</div></div>`;
+function render(){
+const r=st.role;document.querySelectorAll('.roles a').forEach(a=>{if(a.id==='r-'+r)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+if(r==='screens')return board();
+const k=KEY[r],cur=st[k],m=META[r],me=m.scr.find(x=>x[0]===cur)||m.scr[0];
+const desk=r==='admin'||r==='affiliate';
+$('#main').innerHTML=`<div class="wrap${desk?' wide':''}"><div id="dev">${frame(r,REG[k][cur]())}</div>
+<aside class="side"><h2>${me[1]}</h2><div class="uc">${me[2]}</div><p>${me[3]}</p>
+<div class="box"><b style="color:var(--cht)">Try this flow</b><p>${m.flow}</p></div>
+<div class="box"><b style="color:var(--cht)">Jump to a screen</b><ol>${m.scr.map(x=>`<li><button data-jump="${k}:${x[0]}" aria-current="${x[0]===cur}">${x[1]}</button> <span class="xs">${x[2]}</span></li>`).join('')}</ol></div>
+<p class="xs">Dashed tags mark rules not yet signed off (FRS A-1 to A-14).</p></aside></div>`;
+if(desk)$('.wrap').style.gridTemplateColumns='minmax(0,1fr)';
+}
+const DEMO=()=>{const s=fresh();Object.assign(s,{slot:2,hold:Date.now()+522e3,verified:true,phone:'98470 11223',otpSent:true,otp:'482913',name:'Anjali Menon',email:'anjali@example.com',adult18:true,consent:true,sound:true,
+bk:{ref:'OXP-ALP-7K2Q9M',lid:'shikara',dOff:1,t:'4:30 PM',hr:16.5,mode:'PRIVATE',adults:2,minors:0,V:2400,paid:720,ver:1,status:'CONFIRMED'},scan:'g',balSt:'UPI',vcReason:'BREAKDOWN'});return s};
+function board(){const keep=st;const out=[];
+const groups=[['Traveller','t',['explore','listing','otp','checkout','gateway','confirming','ticket','trips','cancel','weather','help'],'traveller'],['Vendor','v',['today','scan','ledger','vcancel'],'vendor'],['Vendor in Malayalam (draft copy)','v',['today','scan'],'vendor'],['Vendor alert','v',['today'],'vendor'],['Admin','a',['verify','hub','dsp','refunds'],'admin'],['Affiliate','f',['dash'],'affiliate']];
+for(const[g,k,ks,role]of groups){out.push(`<h2>${g}</h2>`);for(const s of ks){st=DEMO();if(g.includes('Malayalam'))st.lang='ml';if(g==='Vendor alert'){st.alert=true;st.bk=null}if(s==='scan'&&!g.includes('Malayalam'))st.scan='g';if(g.includes('Malayalam')&&s==='today')st.dayOk=false;
+const m=META[role].scr.find(x=>x[0]===s);let h='';try{h=REG[k][s]()}catch(e){h='<p class="pad">Screen failed to render</p>'}
+out.push(`<figure class="${role==='admin'||role==='affiliate'?'dk':''}"><figcaption><b>${g==='Vendor alert'?'Booking alert':m[1]}</b>${g==='Vendor alert'?'UC-V04':m[2]}</figcaption>${frame(role,h)}</figure>`)}}
+st=keep;$('#main').innerHTML=`<div class="board" inert>${out.join('')}</div>`;
+}
+
+/* ---------- actions ---------- */
+let tt;const toast=m=>{const ap=$('#dev .app');if(!ap)return;const o=ap.querySelector('.toast');if(o)o.remove();const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=m;ap.appendChild(d);clearTimeout(tt);tt=setTimeout(()=>d.remove(),3500)};
+const go=(k,s)=>{st[k]=s;render();const sc=$('#dev .scr, #dev .am');if(sc)sc.scrollTop=0};
+const beep=()=>{try{const c=new (window.AudioContext||window.webkitAudioContext)();const o=c.createOscillator(),g=c.createGain();o.frequency.value=880;g.gain.value=.08;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.25)}catch(e){}};
+const ACT={
+hub:v=>{st.hub=v;st.cat='All'},cat:v=>{st.cat=v},mode:v=>{st.mode=v;st.slot=null},date:v=>{st.dOff=+v;st.slot=null},
+open:v=>{st.lid=v;st.slot=null;const l=LB(v);if(!l.modes.includes('SHARED'))st.mode='PRIVATE';st.t='listing'},
+slot:v=>{st.slot=+v},
+step:(v,el)=>{const k=el.dataset.k;st[k]=Math.max(k==='adults'?1:0,st[k]+ +el.dataset.d);const {l}=sel();if(st.slot!=null&&!okSlot(slotsFor(l,st.dOff)[st.slot],st.mode,st.adults+st.minors))st.slot=null},
+book:()=>{st.hold=Date.now()+600e3;st.payErr='';st.t=st.verified?'checkout':'otp'},
+sendotp:()=>{const p=st.phone.replace(/\s/g,'');if(!/^[6-9]\d{9}$/.test(p)){st.errs={phone:'Enter a 10-digit mobile number starting with 6, 7, 8 or 9.'};return}st.errs={};st.otpSent=true},
+fillotp:()=>{st.otp='482913';st.otpErr=''},chgph:()=>{st.otpSent=false;st.otp=''},
+verify:()=>{if(!/^\d{6}$/.test(st.otp)){st.otpErr='Enter the 6-digit code. 4 tries left.';return}st.verified=true;st.otpErr='';st.t='checkout'},
+rehold:()=>{st.hold=Date.now()+600e3},
+pay:()=>{const e={};if(!/^[A-Za-z][A-Za-z .'-]{1,79}$/.test(st.name.trim()))e.name='Enter your name as on an ID, 2 to 80 letters.';if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(st.email))e.email='Enter a full email, like name@example.com.';if(!st.adult18)e.adult18='Please confirm you are 18 or older.';if(!st.consent)e.consent='You need to agree to the booking terms to continue.';st.errs=e;if(Object.keys(e).length){st.payErr='Please fix the highlighted fields.';return}st.payErr='';st.t='gateway'},
+payfail:()=>{st.payErr='Payment did not go through and you were not charged. Your slot is still held, so you can try again.';st.t='checkout'},
+paid:()=>{st.t='confirming';setTimeout(()=>{const {l,s,V}=sel();st.bk={ref:(l.hub==='Kochi'?'OXP-KOC-':'OXP-ALP-')+'7K2Q9M',lid:l.id,dOff:st.dOff,t:s.t,hr:s.hr,mode:st.mode,adults:st.adults,minors:st.minors,V,paid:st.plan==='ADVANCE'?adv(V):V,ver:1,status:'CONFIRMED'};st.hold=null;st.alerted=false;if(st.role==='traveller'&&st.t==='confirming')go('t','ticket')},2200)},
+docancel:v=>{st.bk.status=+v>0?'REFUND_PENDING':'CANCELLED';st.bk.refund=+v;st.t='trips';setTimeout(()=>toast(+v>0?`Cancelled. Refund of ${inr(+v)} started.`:'Cancelled. The host has been told.'),50)},
+wxgo:()=>{st.wx=st.wxPick;st.t='trips';setTimeout(()=>toast(st.wx==='refund'?'Full refund started.':'Moved. New ticket sent on WhatsApp.'),50)},
+helpgo:()=>{const tp=st.helpTopic;st.helpTopic='';setTimeout(()=>toast(['No-show challenge','Not as described'].includes(tp)?'Dispute opened. We reply within 2 hours in support hours.':'Ticket raised. We reply within 4 hours in support hours.'),50)},
+lang:v=>{st.lang=v},sound:()=>{st.sound=true;beep()},dayok:()=>{st.dayOk=true},
+newbk:()=>{st.alert=true;if(st.sound)beep();try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}},ack:()=>{st.alert=false;st.alerted=true},
+scan:v=>{st.scan=v||null;st.nb=2;st.balSt='';if(v==='g'&&st.sound)beep()},nb:(v,el)=>{st.nb=Math.min(2,Math.max(1,st.nb+ +el.dataset.d))},
+scandone:()=>{st.anjali=true;st.scan=null;st.v='today';setTimeout(()=>toast(st.offline?'Saved on this phone. Syncs when online.':'Boarded. Receipt sent to the guest.'),50)},
+vcgo:()=>{st.vcDone=true;st.v='today';setTimeout(()=>toast('Slot cancelled. Meera P. notified with refund or swap options.'),50)},
+vsel:v=>{st.ver.sel=v},vdoc:(v,el)=>{const id=st.ver.sel;st.ver.dec[id]=st.ver.dec[id]||{};if(el.dataset.d)st.ver.dec[id][v]=el.dataset.d;else delete st.ver.dec[id][v]},
+vok:()=>{st.ver.st[st.ver.sel]='Verified';setTimeout(()=>toast('Verified. Listings can now be published; the vendor was notified.'),50)},
+vret:()=>{st.ver.st[st.ver.sel]='Returned';setTimeout(()=>toast('Returned with reasons. The applicant can fix and resubmit.'),50)},
+dev:()=>{st.dsp.ev=true},ddec:v=>{st.dsp.dec=v},rfd:(v,el)=>{st.rf.dec[el.dataset.k]=v},
+hubopen:()=>{st.hb.open=true},hubclose:()=>{st.hb.open=false},hubgo:()=>{st.hb.open=false;st.hb.done=true},noop:()=>{},
+toast:v=>{setTimeout(()=>toast(v),10)}};
+document.addEventListener('click',e=>{
+const j=e.target.closest('[data-jump]');if(j){const[k,s]=j.dataset.jump.split(':');if(k==='t'&&['otp','checkout','gateway','ticket','cancel','confirming'].includes(s)&&!st.bk&&st.slot==null){const d=DEMO();Object.assign(st,{slot:d.slot,hold:d.hold,phone:d.phone,otpSent:true,verified:true})}if(['ticket','cancel'].includes(s)&&!st.bk)st.bk=DEMO().bk;go(k,s);return}
+const g=e.target.closest('[data-go]');if(g){const[k,s]=g.dataset.go.split(':');go(k,s);return}
+const a=e.target.closest('[data-a]');if(a&&ACT[a.dataset.a]){if(a.disabled)return;const keepT=a.dataset.a==='toast';ACT[a.dataset.a](a.dataset.v,a);if(!keepT)render()}});
+document.addEventListener('input',e=>{const b=e.target.dataset&&e.target.dataset.b;if(!b)return;const el=e.target;const v=el.type==='checkbox'?el.checked:el.value;
+if(b==='rf.bear'){st.rf.bear=v;return}st[b]=b==='dOff'?+v:v;
+if(['dOff','plan','wxPick','helpTopic','vcReason','offline','balSt','adult18','consent'].includes(b)){if(b==='adult18'||b==='consent'){if(st.errs[b]){delete st.errs[b];render()}return}if(b==='dOff')st.slot=null;render()}});
+$('#reset').addEventListener('click',()=>{st=fresh();st.role=(location.hash.slice(1)||'traveller');if(!META[st.role]&&st.role!=='screens')st.role='traveller';render()});
+setInterval(()=>{const el=$('#cdt');if(!el||!st.hold)return;const s=Math.max(0,Math.round((st.hold-Date.now())/1000));if(!s&&st.role==='traveller'&&['checkout','otp'].includes(st.t)){render();return}el.textContent=`Slot held for ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}. We keep it while you pay.`;el.parentElement.classList.toggle('low',s<120)},1000);
+const route=()=>{const h=location.hash.slice(1);st.role=['traveller','vendor','admin','affiliate','screens'].includes(h)?h:'traveller';render()};
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

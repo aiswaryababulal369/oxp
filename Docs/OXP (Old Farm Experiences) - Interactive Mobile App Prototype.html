@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>OXP — Old Farm Experiences | Kerala Phygital Tourism App</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Tone.js for Vendor Buzzer Alert Demo -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        oxp: {
+                            purple: '#3D0066',
+                            deep: '#290047',
+                            indigo: '#312E81',
+                            accent: '#6D28D9',
+                            light: '#F3E8FF',
+                            gold: '#F59E0B'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar Hiding for Clean Mobile App Feel */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Desktop App Frame Styling */
+        @media (min-width: 640px) {
+            body {
+                background: radial-gradient(circle at top left, #290047 0%, #110c1d 100%);
+            }
+            .app-shell {
+                box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7), 0 0 0 10px #1e1b2e, 0 0 0 12px #3D0066;
+            }
+        }
+        /* Pulse ring animation for Buzzer & Live Status */
+        @keyframes buzzerPulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 14px rgba(239, 68, 68, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+        .buzzer-active {
+            animation: buzzerPulse 1.2s infinite;
+        }
+        /* Perforated Ticket Cutout Effect */
+        .ticket-divider {
+            position: relative;
+        }
+        .ticket-divider::before,
+        .ticket-divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 22px;
+            height: 22px;
+            background-color: #f8fafc;
+            border-radius: 9999px;
+            transform: translateY(-50%);
+        }
+        .ticket-divider::before { left: -27px; }
+        .ticket-divider::after { right: -27px; }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center sm:py-6 antialiased text-slate-800 bg-slate-100">
+
+    <!-- MAIN MOBILE APP CONTAINER (Full screen on mobile, Phone Frame on Desktop) -->
+    <div id="app" class="app-shell relative w-full sm:w-[412px] h-screen sm:h-[850px] bg-slate-50 sm:rounded-[40px] overflow-hidden flex flex-col">
+
+        <!-- TOP BRAND HEADER -->
+        <header class="bg-gradient-to-br from-[#3D0066] via-[#340057] to-[#312E81] text-white px-4 pt-4 pb-3.5 shrink-0 z-20 shadow-md">
+            <div class="flex items-center justify-between">
+                <!-- Custom White Infinity-Path 'OXP oldfarm EXPERIENCE' Logo -->
+                <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('explore')">
+                    <svg class="w-14 h-9 shrink-0" viewBox="0 0 140 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Infinity Loop + Path P motif matching OXP Brand Logo -->
+                        <path d="M54 38C45 25 32 18 21 18C10.5 18 4 26.5 4 38C4 49.5 10.5 58 21 58C32 58 45 51 54 38ZM54 38C63 25 78 16 96 16C113 16 124 25 124 37C124 48 114 55 101 55H84V66" stroke="white" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M54 38C63 51 74 59 86 60" stroke="white" stroke-width="7.5" stroke-linecap="round"/>
+                    </svg>
+                    <div class="leading-none">
+                        <div class="font-display font-extrabold text-xl tracking-tight text-white">oldfarm</div>
+                        <div class="flex items-center gap-1 mt-0.5">
+                            <span class="h-[1px] w-2.5 bg-purple-300/70"></span>
+                            <span class="text-[8.5px] font-semibold tracking-[0.24em] text-purple-200 uppercase">EXPERIENCE</span>
+                            <span class="h-[1px] w-2.5 bg-purple-300/70"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Header Actions: Hub Indicator & Custom Trip Trigger -->
+                <div class="flex items-center gap-2">
+                    <button onclick="openCustomTripDrawer()" class="bg-white/15 hover:bg-white/25 active:scale-95 transition text-white text-xs font-semibold px-3 py-1.5 rounded-full flex items-center gap-1.5 border border-white/20">
+                        <i class="fa-brands fa-whatsapp text-emerald-300 text-sm"></i>
+                        <span>Plan Trip</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="mt-3 relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                <input id="searchInput" type="text" oninput="filterExperiences()" placeholder="Search boats, 4x4 jeeps, kayaking, stays..." class="w-full bg-white text-slate-800 placeholder-slate-400 text-xs rounded-xl pl-9 pr-9 py-2.5 focus:outline-none focus:ring-2 focus:ring-purple-300 shadow-inner">
+                <button onclick="clearSearch()" id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- SCROLLABLE MAIN CONTENT AREA -->
+        <main id="mainScroll" class="flex-1 overflow-y-auto no-scrollbar pb-24">
+
+            <!-- ==================== VIEW 1: EXPLORE ==================== -->
+            <section id="view-explore" class="space-y-4">
+                <!-- Hub Selector Tabs (Sticky) -->
+                <div class="sticky top-0 z-10 bg-slate-50/95 backdrop-blur-sm border-b border-slate-200/80 px-3 py-2.5">
+                    <div class="flex items-center justify-between mb-1.5 px-1">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Select Kerala Hub</span>
+                        <span id="hubCountBadge" class="text-[11px] font-semibold text-[#3D0066] bg-purple-100 px-2 py-0.5 rounded-full">All 5 Hubs</span>
+                    </div>
+                    <div id="hubTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+                <!-- Phygital Value Banner + Private/Shared Global Mode Toggle -->
+                <div class="px-4">
+                    <div class="bg-gradient-to-r from-[#3D0066] to-[#312E81] rounded-2xl p-3.5 text-white shadow-sm relative overflow-hidden">
+                        <div class="relative z-10 flex items-center justify-between gap-2">
+                            <div>
+                                <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/30 px-2 py-0.5 rounded-full mb-1">
+                                    Direct Local Hosts • Zero Middlemen
+                                </span>
+                                <h2 class="font-display font-bold text-sm leading-snug">Unseen Kerala Experiences</h2>
+                                <p class="text-[11px] text-purple-200 mt-0.5">Instant QR pass & on-ground OXP fleet support</p>
+                            </div>
+                            <!-- Global Private / Shared Mode Switch -->
+                            <div class="bg-black/25 p-1 rounded-xl flex flex-col gap-1 shrink-0 border border-white/10">
+                                <button id="globalPrivateBtn" onclick="setGlobalCharterMode('private')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold transition bg-white text-[#3D0066] shadow">
+                                    Private
+                                </button>
+                                <button id="globalSharedBtn" onclick="setGlobalCharterMode('shared')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold transition text-purple-200 hover:text-white">
+                                    Shared
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="px-4">
+                    <div id="categoryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+                <!-- Featured Experiences List -->
+                <div class="px-4 space-y-3.5" id="experienceList">
+                    <!-- Experience Cards injected by JS -->
+                </div>
+
+                <!-- Customize My Kerala Trip CTA Card -->
+                <div class="px-4 pt-2 pb-4">
+                    <div class="bg-white border-2 border-dashed border-purple-300 rounded-2xl p-4 text-center shadow-sm">
+                        <div class="w-11 h-11 rounded-full bg-purple-100 text-[#3D0066] flex items-center justify-center mx-auto mb-2 text-lg">
+                            <i class="fa-solid fa-route"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-slate-900 text-sm">Need Stays + Cab + Activities Together?</h3>
+                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">Talk directly to our local Kerala trip planner on WhatsApp for a custom multi-day itinerary.</p>
+                        <button onclick="openCustomTripDrawer()" class="mt-3 w-full bg-[#3D0066] hover:bg-[#290047] active:scale-[0.99] transition text-white font-semibold text-xs py-3 px-4 rounded-xl flex items-center justify-center gap-2 shadow-md shadow-purple-900/20">
+                            <i class="fa-brands fa-whatsapp text-base text-emerald-300"></i>
+                            <span>Customize My Kerala Trip (Talk to Local Expert)</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== VIEW 2: MY TRIPS (QR BOARDING PASS) ==================== -->
+            <section id="view-trips" class="hidden p-4 space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="font-display font-bold text-lg text-slate-900">My Trips & QR Passes</h2>
+                        <p class="text-xs text-slate-500">Show QR pass at jetty, trailhead or check-in</p>
+                    </div>
+                    <span id="tripCountBadge" class="bg-purple-100 text-[#3D0066] text-xs font-bold px-2.5 py-1 rounded-full">1 Active</span>
+                </div>
+
+                <div id="tripsContainer" class="space-y-4">
+                    <!-- Active QR Boarding Pass Cards rendered here -->
+                </div>
+            </section>
+
+            <!-- ==================== VIEW 3: VENDOR / DRIVER PORTAL DEMO ==================== -->
+            <section id="view-portal" class="hidden p-4 space-y-4">
+                <div class="bg-indigo-950 text-white rounded-2xl p-3.5 flex items-center justify-between">
+                    <div>
+                        <span class="text-[10px] uppercase tracking-wider font-bold text-amber-300">Live Phygital Operations Demo</span>
+                        <h2 class="font-display font-bold text-base">Partner & Fleet Console</h2>
+                    </div>
+                    <!-- Role Switcher inside Portal Tab -->
+                    <div class="bg-white/10 p-1 rounded-xl flex text-xs font-semibold">
+                        <button id="roleVendorBtn" onclick="switchPortalRole('vendor')" class="px-2.5 py-1 rounded-lg bg-white text-indigo-950 shadow">Vendor</button>
+                        <button id="roleDriverBtn" onclick="switchPortalRole('driver')" class="px-2.5 py-1 rounded-lg text-purple-200">Driver</button>
+                    </div>
+                </div>
+
+                <!-- VENDOR PORTAL SUB-VIEW -->
+                <div id="portal-vendor" class="space-y-3.5">
+                    <!-- Vendor Availability & Buzzer Test -->
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="text-xs text-slate-400 font-semibold">Logged in as Boat Operator</div>
+                                <div class="font-bold text-sm text-slate-900">Punnamada Heritage Shikara #04</div>
+                            </div>
+                            <button id="vendorStatusToggle" onclick="toggleVendorAvailability()" class="px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 border border-emerald-300 flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                                <span id="vendorStatusText">Available</span>
+                            </button>
+                        </div>
+
+                        <!-- Test Loud Buzzer Alert Button -->
+                        <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                            <div class="text-[11px] text-slate-500">Test incoming booking siren alert:</div>
+                            <button id="buzzerTestBtn" onclick="triggerVendorBuzzer()" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5 shadow">
+                                <i class="fa-solid fa-bell"></i>
+                                <span>Test Buzzer</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Incoming New Booking Request Card -->
+                    <div id="vendorBookingCard" class="bg-white rounded-2xl p-4 border-2 border-[#3D0066] shadow-md space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="bg-amber-100 text-amber-800 text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full">
+                                <i class="fa-solid fa-bolt mr-1"></i>New Booking Alert
+                            </span>
+                            <span class="text-xs font-mono font-bold text-slate-400">#OXP-8492</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">Sunset Shikara Cruise (Private • 2 Hrs)</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Guest: <strong>Arjun Mehta (4 Adults)</strong> • Today, 4:30 PM</p>
+                            <p class="text-xs text-[#3D0066] font-semibold mt-1">Advance Paid Online • Balance Payable at Jetty</p>
+                        </div>
+                        <div id="vendorActionRow" class="grid grid-cols-2 gap-2.5 pt-1">
+                            <button onclick="respondVendorBooking('rejected')" class="py-2.5 rounded-xl border border-slate-300 text-slate-600 font-bold text-xs hover:bg-slate-50">
+                                Decline
+                            </button>
+                            <button onclick="respondVendorBooking('accepted')" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-check"></i> 1-Tap Accept
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quick Rate Editor -->
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-slate-800"><i class="fa-solid fa-sliders text-[#3D0066] mr-1.5"></i>Instant Vendor Rate Control</span>
+                            <span class="text-[10px] text-emerald-600 font-semibold">Live Sync</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 flex items-center justify-between">
+                                <span class="text-xs text-slate-500">Private / Hr</span>
+                                <input id="vendorRateInput" type="number" value="1200" class="w-20 text-right font-bold text-sm text-slate-900 bg-transparent focus:outline-none">
+                            </div>
+                            <button onclick="saveVendorRate()" class="bg-[#3D0066] text-white text-xs font-bold px-4 py-2.5 rounded-xl">Update</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DRIVER-GUIDE PORTAL SUB-VIEW -->
+                <div id="portal-driver" class="hidden space-y-3.5">
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-full bg-[#3D0066] text-white font-bold flex items-center justify-center text-sm">
+                                SN
+                            </div>
+                            <div>
+                                <div class="text-[11px] font-bold text-[#3D0066] uppercase">OXP Fleet Ground Host</div>
+                                <div class="font-bold text-sm text-slate-900">Suresh Nair • KL-04-AZ-7741</div>
+                                <div class="text-xs text-slate-500">Assigned Hub: Alleppey & Kumarakom</div>
+                            </div>
+                        </div>
+
+                        <!-- 1-Click Notify Hub Office -->
+                        <button onclick="notifyHubOffice()" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs py-3 rounded-xl flex items-center justify-center gap-2 shadow">
+                            <i class="fa-solid fa-tower-broadcast"></i>
+                            <span>1-Click Notify Alleppey Hub Office (Guest Picked Up)</span>
+                        </button>
+                    </div>
+
+                    <!-- Active Guest Duty Card -->
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-[#3D0066]">Active Guest Duty</span>
+                            <span class="text-[11px] bg-emerald-100 text-emerald-700 font-bold px-2 py-0.5 rounded-full">On Trip</span>
+                        </div>
+                        <div class="text-xs space-y-1 text-slate-600">
+                            <p><strong>Guest:</strong> Priya & Rahul Sharma (2 Pax)</p>
+                            <p><strong>Stop 1:</strong> Finishing Point Jetty — Shikara Cruise (10:00 AM)</p>
+                            <p><strong>Stop 2:</strong> Kuttanad Toddy & Village Walk (1:30 PM)</p>
+                        </div>
+                        <button id="markBalanceBtn" onclick="markBalanceSettled()" class="w-full border-2 border-[#3D0066] text-[#3D0066] hover:bg-purple-50 font-bold text-xs py-2.5 rounded-xl transition">
+                            <i class="fa-solid fa-circle-check mr-1"></i> Mark "Balance Settled at Jetty"
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== VIEW 4: PROFILE & HUB INFO ==================== -->
+            <section id="view-profile" class="hidden p-4 space-y-4">
+                <div class="bg-gradient-to-br from-[#3D0066] to-[#312E81] rounded-2xl p-5 text-white shadow">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-14 h-14 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-2xl font-extrabold">
+                            OX
+                        </div>
+                        <div>
+                            <h2 class="font-display font-bold text-base">Guest Explorer</h2>
+                            <p class="text-xs text-purple-200">OXP Kerala Phygital Member</p>
+                            <span class="inline-block mt-1.5 text-[10px] bg-white/20 px-2.5 py-0.5 rounded-full font-semibold">
+                                24/7 Local Hub Support Active
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5 Kerala Hubs Directory -->
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+                    <h3 class="font-display font-bold text-sm text-slate-900">OXP Active Kerala Hubs</h3>
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <div class="p-2.5 rounded-xl bg-purple-50 border border-purple-100">
+                            <div class="font-bold text-[#3D0066]">Alleppey Hub</div>
+                            <div class="text-[11px] text-slate-500">Houseboats, Shikara, Kayaks</div>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-purple-50 border border-purple-100">
+                            <div class="font-bold text-[#3D0066]">Munnar Hub</div>
+                            <div class="text-[11px] text-slate-500">4x4 Kolukkumalai Jeeps</div>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-purple-50 border border-purple-100">
+                            <div class="font-bold text-[#3D0066]">Vagamon Hub</div>
+                            <div class="text-[11px] text-slate-500">Offroad Trails & Meadows</div>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-purple-50 border border-purple-100">
+                            <div class="font-bold text-[#3D0066]">Kochi & Thekkady</div>
+                            <div class="text-[11px] text-slate-500">Heritage, Spice & Bamboo</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl divide-y divide-slate-100 border border-slate-200 shadow-sm text-xs font-semibold">
+                    <button onclick="openCustomTripDrawer()" class="w-full p-3.5 flex items-center justify-between hover:bg-slate-50">
+                        <span class="flex items-center gap-2.5 text-slate-800"><i class="fa-brands fa-whatsapp text-emerald-600 text-base"></i> Customize Multi-Day Kerala Package</span>
+                        <i class="fa-solid fa-chevron-right text-slate-400"></i>
+                    </button>
+                    <button onclick="switchTab('portal')" class="w-full p-3.5 flex items-center justify-between hover:bg-slate-50">
+                        <span class="flex items-center gap-2.5 text-slate-800"><i class="fa-solid fa-id-badge text-[#3D0066] text-base"></i> Switch to Vendor / Driver App Demo</span>
+                        <i class="fa-solid fa-chevron-right text-slate-400"></i>
+                    </button>
+                    <a href="tel:+919847000000" class="w-full p-3.5 flex items-center justify-between hover:bg-slate-50">
+                        <span class="flex items-center gap-2.5 text-slate-800"><i class="fa-solid fa-headset text-indigo-600 text-base"></i> Alleppey HQ Emergency Desk</span>
+                        <span class="text-[#3D0066]">Call Now</span>
+                    </a>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- BOTTOM NAVIGATION BAR -->
+        <nav class="absolute bottom-0 inset-x-0 bg-white border-t border-slate-200 px-2 py-2 flex items-center justify-around z-20">
+            <button onclick="switchTab('explore')" id="nav-explore" class="nav-btn flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-[#3D0066] font-bold">
+                <i class="fa-solid fa-compass text-lg"></i>
+                <span class="text-[10px]">Explore</span>
+            </button>
+            <button onclick="switchTab('trips')" id="nav-trips" class="nav-btn relative flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-slate-400 font-medium hover:text-slate-600">
+                <i class="fa-solid fa-qrcode text-lg"></i>
+                <span class="text-[10px]">My Trips</span>
+                <span id="navTripDot" class="w-2 h-2 rounded-full bg-amber-500 absolute top-1 right-3"></span>
+            </button>
+            <button onclick="switchTab('portal')" id="nav-portal" class="nav-btn flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-slate-400 font-medium hover:text-slate-600">
+                <i class="fa-solid fa-bell-concierge text-lg"></i>
+                <span class="text-[10px]">Partner App</span>
+            </button>
+            <button onclick="switchTab('profile')" id="nav-profile" class="nav-btn flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-slate-400 font-medium hover:text-slate-600">
+                <i class="fa-solid fa-user text-lg"></i>
+                <span class="text-[10px]">Profile</span>
+            </button>
+        </nav>
+
+        <!-- ==================== BOOKING MODAL / BOTTOM SHEET ==================== -->
+        <div id="bookingModal" class="hidden absolute inset-0 z-40 bg-black/60 backdrop-blur-[2px] flex items-end">
+            <div class="bg-white w-full rounded-t-3xl p-5 space-y-4 max-h-[90%] overflow-y-auto no-scrollbar animate-slideUp">
+                <div class="flex items-start justify-between border-b border-slate-100 pb-3">
+                    <div>
+                        <span id="modalHubBadge" class="text-[10px] font-bold uppercase tracking-wider bg-purple-100 text-[#3D0066] px-2 py-0.5 rounded-full">Alleppey</span>
+                        <h3 id="modalTitle" class="font-display font-bold text-base text-slate-900 mt-1">Shikara Boat Cruise</h3>
+                    </div>
+                    <button onclick="closeBookingModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center hover:bg-slate-200">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- Private vs Shared Charter Selector -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Booking Type</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button id="modalPrivateBtn" onclick="setModalCharter('private')" class="p-2.5 rounded-xl border-2 border-[#3D0066] bg-purple-50 text-left">
+                            <div class="text-xs font-bold text-[#3D0066]">Private Charter</div>
+                            <div id="modalPrivatePrice" class="text-[11px] text-slate-600 mt-0.5">₹2,400 / Boat</div>
+                        </button>
+                        <button id="modalSharedBtn" onclick="setModalCharter('shared')" class="p-2.5 rounded-xl border border-slate-200 text-left">
+                            <div class="text-xs font-bold text-slate-800">Shared Seat</div>
+                            <div id="modalSharedPrice" class="text-[11px] text-slate-500 mt-0.5">₹650 / Person</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Date & Guest Count -->
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Experience Date</label>
+                        <input id="bookingDate" type="date" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#3D0066]">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Guests / Pax</label>
+                        <div class="flex items-center justify-between border border-slate-200 rounded-xl px-2.5 py-1.5">
+                            <button onclick="changeGuests(-1)" class="w-6 h-6 rounded-lg bg-slate-100 font-bold text-slate-700">-</button>
+                            <span id="guestCountDisplay" class="text-xs font-bold text-slate-900">2</span>
+                            <button onclick="changeGuests(1)" class="w-6 h-6 rounded-lg bg-slate-100 font-bold text-slate-700">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Guest Name Input -->
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Lead Traveler Name</label>
+                    <input id="guestNameInput" type="text" placeholder="Enter your full name" value="Anand Krishnan" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#3D0066]">
+                </div>
+
+                <!-- Flexible Advance Payment Options -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Choose Flexible Payment Option</label>
+                    <div class="space-y-2" id="paymentOptionsGroup">
+                        <label onclick="selectPaymentPlan('token')" id="plan-token" class="flex items-center justify-between p-3 rounded-xl border-2 border-[#3D0066] bg-purple-50/70 cursor-pointer">
+                            <div>
+                                <div class="text-xs font-bold text-[#3D0066]">Reserve with Booking Advance (20%)</div>
+                                <div class="text-[11px] text-slate-500">Pay remaining balance directly at jetty / property</div>
+                            </div>
+                            <div id="tokenAmountLabel" class="font-display font-extrabold text-sm text-[#3D0066]">₹480</div>
+                        </label>
+
+                        <label onclick="selectPaymentPlan('half')" id="plan-half" class="flex items-center justify-between p-3 rounded-xl border border-slate-200 cursor-pointer">
+                            <div>
+                                <div class="text-xs font-bold text-slate-800">50% Part-Payment Now</div>
+                                <div class="text-[11px] text-slate-500">50% at check-in with OXP Ground Host</div>
+                            </div>
+                            <div id="halfAmountLabel" class="font-display font-extrabold text-sm text-slate-800">₹1,200</div>
+                        </label>
+
+                        <label onclick="selectPaymentPlan('full')" id="plan-full" class="flex items-center justify-between p-3 rounded-xl border border-slate-200 cursor-pointer">
+                            <div>
+                                <div class="text-xs font-bold text-slate-800">100% Full Online Settlement</div>
+                                <div class="text-[11px] text-slate-500">Zero balance due at arrival</div>
+                            </div>
+                            <div id="fullAmountLabel" class="font-display font-extrabold text-sm text-slate-800">₹2,400</div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Confirm & Generate QR Pass Button -->
+                <button onclick="confirmBookingAndGenerateQR()" class="w-full bg-gradient-to-r from-[#3D0066] to-[#312E81] hover:opacity-95 active:scale-[0.99] transition text-white font-bold text-xs py-3.5 rounded-xl shadow-lg shadow-purple-900/25 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-qrcode"></i>
+                    <span id="confirmPayBtnText">Confirm & Generate QR Boarding Pass</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ==================== CUSTOMIZE MY KERALA TRIP DRAWER ==================== -->
+        <div id="customTripDrawer" class="hidden absolute inset-0 z-40 bg-black/60 backdrop-blur-[2px] flex items-end">
+            <div class="bg-white w-full rounded-t-3xl p-5 space-y-3.5 max-h-[88%] overflow-y-auto no-scrollbar">
+                <div class="flex items-start justify-between border-b border-slate-100 pb-3">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">Human Local Expert</span>
+                        <h3 class="font-display font-bold text-base text-slate-900 mt-1">Customize My Kerala Trip</h3>
+                        <p class="text-[11px] text-slate-500">Combine Stays + Taxi + Boats & Jeeps in one custom plan</p>
+                    </div>
+                    <button onclick="closeCustomTripDrawer()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1.5">Destinations to Include</label>
+                    <div class="flex flex-wrap gap-1.5" id="customHubCheckboxes">
+                        <button type="button" onclick="toggleCustomHub(this, 'Alleppey')" class="custom-hub-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-[#3D0066] text-white">Alleppey</button>
+                        <button type="button" onclick="toggleCustomHub(this, 'Munnar')" class="custom-hub-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-[#3D0066] text-white">Munnar</button>
+                        <button type="button" onclick="toggleCustomHub(this, 'Kochi')" class="custom-hub-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">Kochi</button>
+                        <button type="button" onclick="toggleCustomHub(this, 'Vagamon')" class="custom-hub-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">Vagamon</button>
+                        <button type="button" onclick="toggleCustomHub(this, 'Thekkady')" class="custom-hub-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">Thekkady</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Duration</label>
+                        <select id="customDuration" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-800 bg-white">
+                            <option>2 Days / 1 Night</option>
+                            <option selected>3 Days / 2 Nights</option>
+                            <option>5 Days / 4 Nights</option>
+                            <option>7 Days Kerala Circuit</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Need Fleet Cab?</label>
+                        <select id="customCabNeed" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-800 bg-white">
+                            <option selected>Yes (Driver-Guide Cab)</option>
+                            <option>Activities & Stays Only</option>
+                            <option>Activities Only</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Special Notes (Optional)</label>
+                    <textarea id="customNotes" rows="2" placeholder="E.g., Sunrise Kolukkumalai jeep, private shikara, family with kids..." class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-[#3D0066]"></textarea>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5 pt-1">
+                    <a href="tel:+919847000000" class="py-3 rounded-xl border-2 border-[#3D0066] text-[#3D0066] font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-purple-50">
+                        <i class="fa-solid fa-phone"></i> Call Hub Expert
+                    </a>
+                    <button onclick="sendWhatsAppInquiry()" class="py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow">
+                        <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp Inquiry
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== IN-APP TOAST NOTIFICATION ==================== -->
+        <div id="toastBox" class="hidden absolute top-20 left-4 right-4 z-50 bg-slate-900/95 text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 border border-white/10">
+            <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
+            <span id="toastMsg">Notification message</span>
+        </div>
+
+    </div>
+
+    <script>
+        // ==================== DATA & STATE ====================
+        const HUBS = ['All Hubs', 'Alleppey', 'Kochi', 'Munnar', 'Vagamon', 'Thekkady'];
+        const CATEGORIES = ['All', 'Boats', '4x4 Jeeps', 'Kayaking', 'Village Trails', 'Stays'];
+
+        const EXPERIENCES = [
+            {
+                id: 'exp-1',
+                title: 'Sunrise & Sunset Shikara Boat Cruise',
+                hub: 'Alleppey',
+                category: 'Boats',
+                duration: '2.5 Hours',
+                rating: '4.9',
+                reviews: 142,
+                privatePrice: 2400,
+                sharedPrice: 650,
+                supportsShared: true,
+                host: 'Punnamada Local Boat Guild',
+                badge: 'Bestseller',
+                image: 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=800&q=80',
+                highlights: 'Narrow canals, Kuttanad paddy views & local tea stop'
+            },
+            {
+                id: 'exp-2',
+                title: 'Kolukkumalai 4x4 Offroad Jeep Safari',
+                hub: 'Munnar',
+                category: '4x4 Jeeps',
+                duration: '4 Hours',
+                rating: '4.9',
+                reviews: 218,
+                privatePrice: 3200,
+                sharedPrice: 800,
+                supportsShared: true,
+                host: 'Suryanelli 4x4 Fleet #12',
+                badge: 'Sunrise Special',
+                image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80',
+                highlights: 'World’s highest tea estate, cloud bed & boulder trail'
+            },
+            {
+                id: 'exp-3',
+                title: 'Mangrove & Backwater Guided Kayaking',
+                hub: 'Alleppey',
+                category: 'Kayaking',
+                duration: '2 Hours',
+                rating: '4.8',
+                reviews: 96,
+                privatePrice: 1800,
+                sharedPrice: 750,
+                supportsShared: true,
+                host: 'Kainakary Paddle Crew',
+                badge: 'Eco Certified',
+                image: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80',
+                highlights: 'Life jackets, dry bags & certified local kayak guide'
+            },
+            {
+                id: 'exp-4',
+                title: 'Kumbalangi Heritage Village & Farm Walk',
+                hub: 'Kochi',
+                category: 'Village Trails',
+                duration: '3 Hours',
+                rating: '4.9',
+                reviews: 74,
+                privatePrice: 2000,
+                sharedPrice: 600,
+                supportsShared: true,
+                host: 'Old Farm Kochi Hosts',
+                badge: 'Authentic Local',
+                image: 'https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=800&q=80',
+                highlights: 'Chinese fishing nets, crab farm & home-cooked sadhya'
+            },
+            {
+                id: 'exp-5',
+                title: 'Vagamon Pine Valley & Suicide Point 4x4 Trail',
+                hub: 'Vagamon',
+                category: '4x4 Jeeps',
+                duration: '2.5 Hours',
+                rating: '4.7',
+                reviews: 88,
+                privatePrice: 2500,
+                sharedPrice: 650,
+                supportsShared: true,
+                host: 'Vagamon Offroad Union',
+                badge: 'Thrill Ride',
+                image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80',
+                highlights: 'Steep rocky climbs, misty meadows & waterfall viewpoint'
+            },
+            {
+                id: 'exp-6',
+                title: 'Periyar Edge Spice Plantation & Treehouse Stay',
+                hub: 'Thekkady',
+                category: 'Stays',
+                duration: '1 Night',
+                rating: '4.9',
+                reviews: 63,
+                privatePrice: 4500,
+                sharedPrice: 4500,
+                supportsShared: false,
+                host: 'Cardamom Ridge Eco Stay',
+                badge: 'Handpicked Stay',
+                image: 'https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=800&q=80',
+                highlights: 'Private cardamom plantation cottage + breakfast included'
+            }
+        ];
+
+        let state = {
+            selectedHub: 'All Hubs',
+            selectedCategory: 'All',
+            globalCharterMode: 'private', // 'private' | 'shared'
+            searchQuery: '',
+            activeBookingExp: null,
+            modalCharter: 'private',
+            guests: 2,
+            paymentPlan: 'token', // 'token' | 'half' | 'full'
+            vendorAvailable: true,
+            bookedTrips: [
+                {
+                    voucherId: 'OXP-ALP-9021',
+                    title: 'Sunrise & Sunset Shikara Boat Cruise',
+                    hub: 'Alleppey',
+                    date: '2026-11-18',
+                    charter: 'Private Charter',
+                    guests: 2,
+                    guestName: 'Anand Krishnan',
+                    totalAmount: 2400,
+                    paidOnline: 480,
+                    balanceDue: 1920,
+                    planLabel: '20% Advance Paid Online',
+                    driverName: 'Suresh Nair (KL-04-AZ-7741)',
+                    driverPhone: '+91 98470 11223',
+                    jettyPoint: 'Finishing Point Jetty, Alleppey'
+                }
+            ]
+        };
+
+        // ==================== INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            document.getElementById('bookingDate').value = tomorrow.toISOString().split('T')[0];
+
+            renderHubTabs();
+            renderCategoryPills();
+            renderExperiences();
+            renderBookedTrips();
+        });
+
+        // ==================== RENDER HUB TABS & CATEGORIES ====================
+        function renderHubTabs() {
+            const container = document.getElementById('hubTabs');
+            container.innerHTML = HUBS.map(hub => {
+                const active = state.selectedHub === hub;
+                return `
+                    <button onclick="selectHub('${hub}')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition ${
+                        active
+                        ? 'bg-[#3D0066] text-white shadow-sm'
+                        : 'bg-white text-slate-600 border border-slate-200 hover:border-purple-300'
+                    }">
+                        ${hub === 'All Hubs' ? '<i class="fa-solid fa-layer-group mr-1"></i>All Hubs' : hub}
+                    </button>
+                `;
+            }).join('');
+            document.getElementById('hubCountBadge').textContent = state.selectedHub === 'All Hubs' ? 'All 5 Hubs' : `${state.selectedHub} Hub`;
+        }
+
+        function renderCategoryPills() {
+            const container = document.getElementById('categoryPills');
+            container.innerHTML = CATEGORIES.map(cat => {
+                const active = state.selectedCategory === cat;
+                return `
+                    <button onclick="selectCategory('${cat}')" class="shrink-0 px-3 py-1 rounded-lg text-[11px] font-semibold transition ${
+                        active
+                        ? 'bg-purple-100 text-[#3D0066] border border-purple-300'
+                        : 'bg-white text-slate-500 border border-slate-200'
+                    }">
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectHub(hub) {
+            state.selectedHub = hub;
+            renderHubTabs();
+            renderExperiences();
+        }
+
+        function selectCategory(cat) {
+            state.selectedCategory = cat;
+            renderCategoryPills();
+            renderExperiences();
+        }
+
+        function setGlobalCharterMode(mode) {
+            state.globalCharterMode = mode;
+            const privBtn = document.getElementById('globalPrivateBtn');
+            const sharBtn = document.getElementById('globalSharedBtn');
+
+            if (mode === 'private') {
+                privBtn.className = 'px-2.5 py-1 rounded-lg text-[10px] font-bold transition bg-white text-[#3D0066] shadow';
+                sharBtn.className = 'px-2.5 py-1 rounded-lg text-[10px] font-bold transition text-purple-200 hover:text-white';
+            } else {
+                sharBtn.className = 'px-2.5 py-1 rounded-lg text-[10px] font-bold transition bg-white text-[#3D0066] shadow';
+                privBtn.className = 'px-2.5 py-1 rounded-lg text-[10px] font-bold transition text-purple-200 hover:text-white';
+            }
+            renderExperiences();
+        }
+
+        function filterExperiences() {
+            const input = document.getElementById('searchInput');
+            state.searchQuery = input.value.trim().toLowerCase();
+            document.getElementById('clearSearchBtn').classList.toggle('hidden', !state.searchQuery);
+            renderExperiences();
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            state.searchQuery = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            renderExperiences();
+        }
+
+        // ==================== RENDER EXPERIENCE CARDS ====================
+        function renderExperiences() {
+            const list = document.getElementById('experienceList');
+            const filtered = EXPERIENCES.filter(exp => {
+                const matchHub = state.selectedHub === 'All Hubs' || exp.hub === state.selectedHub;
+                const matchCat = state.selectedCategory === 'All' || exp.category === state.selectedCategory;
+                const matchQuery = !state.searchQuery ||
+                    exp.title.toLowerCase().includes(state.searchQuery) ||
+                    exp.hub.toLowerCase().includes(state.searchQuery) ||
+                    exp.category.toLowerCase().includes(state.searchQuery);
+                return matchHub && matchCat && matchQuery;
+            });
+
+            if (filtered.length === 0) {
+                list.innerHTML = `
+                    <div class="bg-white rounded-2xl p-6 text-center border border-slate-200">
+                        <i class="fa-solid fa-compass text-2xl text-slate-300 mb-2"></i>
+                        <p class="text-xs font-bold text-slate-700">No experiences match this filter</p>
+                        <button onclick="resetFilters()" class="mt-2 text-xs font-bold text-[#3D0066] underline">Reset Filters</button>
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = filtered.map(exp => {
+                const isSharedView = state.globalCharterMode === 'shared' && exp.supportsShared;
+                const price = isSharedView ? exp.sharedPrice : exp.privatePrice;
+                const unitLabel = isSharedView ? '/ person (Shared)' : (exp.category === 'Stays' ? '/ night' : '/ private charter');
+
+                return `
+                    <article class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-md transition">
+                        <div class="relative h-40 bg-slate-200">
+                            <img src="${exp.image}" alt="${exp.title}" onerror="this.src='https://placehold.co/600x320/3D0066/FFFFFF?text=OXP+Kerala+Experience'" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/20"></div>
+                            <span class="absolute top-3 left-3 bg-[#3D0066]/90 backdrop-blur-sm text-white text-[10px] font-bold px-2.5 py-1 rounded-full">
+                                <i class="fa-solid fa-location-dot mr-1 text-amber-300"></i>${exp.hub}
+                            </span>
+                            <span class="absolute top-3 right-3 bg-white/95 text-slate-900 text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow">
+                                <i class="fa-solid fa-star text-amber-500 mr-0.5"></i>${exp.rating} (${exp.reviews})
+                            </span>
+                            <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-white">
+                                <span class="text-[10px] font-semibold bg-black/40 px-2 py-0.5 rounded-md">
+                                    <i class="fa-regular fa-clock mr-1"></i>${exp.duration}
+                                </span>
+                                <span class="text-[10px] font-bold text-amber-200">${exp.badge}</span>
+                            </div>
+                        </div>
+
+                        <div class="p-3.5">
+                            <div class="text-[10px] font-bold uppercase tracking-wider text-purple-700">${exp.category} • ${exp.host}</div>
+                            <h3 class="font-display font-bold text-sm text-slate-900 mt-0.5 leading-snug">${exp.title}</h3>
+                            <p class="text-[11px] text-slate-500 mt-1">${exp.highlights}</p>
+
+                            <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between">
+                                <div>
+                                    <div class="flex items-baseline gap-1">
+                                        <span class="font-display font-extrabold text-base text-[#3D0066]">₹${price.toLocaleString('en-IN')}</span>
+                                        <span class="text-[10px] text-slate-500 font-medium">${unitLabel}</span>
+                                    </div>
+                                    <div class="text-[10px] text-emerald-700 font-semibold">Flexible advance booking</div>
+                                </div>
+                                <button onclick="openBookingModal('${exp.id}')" class="bg-[#3D0066] hover:bg-[#290047] active:scale-95 transition text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-sm">
+                                    Book Now
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function resetFilters() {
+            state.selectedHub = 'All Hubs';
+            state.selectedCategory = 'All';
+            clearSearch();
+            renderHubTabs();
+            renderCategoryPills();
+            renderExperiences();
+        }
+
+        // ==================== BOOKING FLOW & FLEXIBLE PAYMENT ====================
+        function openBookingModal(expId) {
+            const exp = EXPERIENCES.find(e => e.id === expId);
+            if (!exp) return;
+
+            state.activeBookingExp = exp;
+            state.modalCharter = (state.globalCharterMode === 'shared' && exp.supportsShared) ? 'shared' : 'private';
+            state.guests = 2;
+            state.paymentPlan = 'token';
+
+            document.getElementById('modalHubBadge').textContent = `${exp.hub} Hub • ${exp.category}`;
+            document.getElementById('modalTitle').textContent = exp.title;
+            document.getElementById('modalPrivatePrice').textContent = `₹${exp.privatePrice.toLocaleString('en-IN')} / Charter`;
+
+            const sharedBtn = document.getElementById('modalSharedBtn');
+            if (exp.supportsShared) {
+                sharedBtn.classList.remove('opacity-40', 'pointer-events-none');
+                document.getElementById('modalSharedPrice').textContent = `₹${exp.sharedPrice.toLocaleString('en-IN')} / Person`;
+            } else {
+                sharedBtn.classList.add('opacity-40', 'pointer-events-none');
+                document.getElementById('modalSharedPrice').textContent = 'Private Only';
+            }
+
+            updateBookingCalculations();
+            document.getElementById('bookingModal').classList.remove('hidden');
+        }
+
+        function closeBookingModal() {
+            document.getElementById('bookingModal').classList.add('hidden');
+        }
+
+        function setModalCharter(type) {
+            state.modalCharter = type;
+            updateBookingCalculations();
+        }
+
+        function changeGuests(delta) {
+            state.guests = Math.max(1, Math.min(12, state.guests + delta));
+            updateBookingCalculations();
+        }
+
+        function selectPaymentPlan(plan) {
+            state.paymentPlan = plan;
+            updateBookingCalculations();
+        }
+
+        function getBookingTotal() {
+            const exp = state.activeBookingExp;
+            if (!exp) return 0;
+            if (state.modalCharter === 'shared' && exp.supportsShared) {
+                return exp.sharedPrice * state.guests;
+            }
+            return exp.privatePrice;
+        }
+
+        function updateBookingCalculations() {
+            const privBtn = document.getElementById('modalPrivateBtn');
+            const sharBtn = document.getElementById('modalSharedBtn');
+
+            if (state.modalCharter === 'private') {
+                privBtn.className = 'p-2.5 rounded-xl border-2 border-[#3D0066] bg-purple-50 text-left';
+                sharBtn.className = 'p-2.5 rounded-xl border border-slate-200 text-left';
+            } else {
+                sharBtn.className = 'p-2.5 rounded-xl border-2 border-[#3D0066] bg-purple-50 text-left';
+                privBtn.className = 'p-2.5 rounded-xl border border-slate-200 text-left';
+            }
+
+            document.getElementById('guestCountDisplay').textContent = state.guests;
+
+            const total = getBookingTotal();
+            const tokenAmt = Math.round(total * 0.20);
+            const halfAmt = Math.round(total * 0.50);
+
+            document.getElementById('tokenAmountLabel').textContent = `₹${tokenAmt.toLocaleString('en-IN')}`;
+            document.getElementById('halfAmountLabel').textContent = `₹${halfAmt.toLocaleString('en-IN')}`;
+            document.getElementById('fullAmountLabel').textContent = `₹${total.toLocaleString('en-IN')}`;
+
+            ['token', 'half', 'full'].forEach(p => {
+                const el = document.getElementById(`plan-${p}`);
+                if (state.paymentPlan === p) {
+                    el.className = 'flex items-center justify-between p-3 rounded-xl border-2 border-[#3D0066] bg-purple-50/70 cursor-pointer';
+                } else {
+                    el.className = 'flex items-center justify-between p-3 rounded-xl border border-slate-200 cursor-pointer';
+                }
+            });
+
+            const payNow = state.paymentPlan === 'token' ? tokenAmt : (state.paymentPlan === 'half' ? halfAmt : total);
+            document.getElementById('confirmPayBtnText').textContent = `Pay ₹${payNow.toLocaleString('en-IN')} & Get QR Pass`;
+        }
+
+        function confirmBookingAndGenerateQR() {
+            const exp = state.activeBookingExp;
+            const total = getBookingTotal();
+            const paidNow = state.paymentPlan === 'token'
+                ? Math.round(total * 0.20)
+                : (state.paymentPlan === 'half' ? Math.round(total * 0.50) : total);
+            const balanceDue = total - paidNow;
+            const planLabel = state.paymentPlan === 'token'
+                ? '20% Advance Paid'
+                : (state.paymentPlan === 'half' ? '50% Advance Paid' : '100% Paid in Full');
+
+            const guestName = document.getElementById('guestNameInput').value.trim() || 'Guest Explorer';
+            const dateVal = document.getElementById('bookingDate').value || '2026-11-20';
+            const randomNum = Math.floor(1000 + Math.random() * 9000);
+
+            const newTrip = {
+                voucherId: `OXP-${exp.hub.slice(0, 3).toUpperCase()}-${randomNum}`,
+                title: exp.title,
+                hub: exp.hub,
+                date: dateVal,
+                charter: state.modalCharter === 'shared' ? 'Shared Seat' : 'Private Charter',
+                guests: state.guests,
+                guestName,
+                totalAmount: total,
+                paidOnline: paidNow,
+                balanceDue,
+                planLabel,
+                driverName: 'Suresh Nair (OXP Ground Host)',
+                driverPhone: '+91 98470 11223',
+                jettyPoint: `${exp.hub} OXP Boarding Hub`
+            };
+
+            state.bookedTrips.unshift(newTrip);
+            closeBookingModal();
+            renderBookedTrips();
+            switchTab('trips');
+            showToast('Booking Confirmed! QR Boarding Pass generated.');
+        }
+
+        // ==================== RENDER QR BOARDING PASSES ====================
+        function generateSVGQRCode(seedText) {
+            // Deterministic crisp SVG QR matrix generator for authentic boarding pass look
+            let hash = 0;
+            for (let i = 0; i < seedText.length; i++) {
+                hash = ((hash << 5) - hash) + seedText.charCodeAt(i);
+                hash |= 0;
+            }
+            const size = 21;
+            let cells = '';
+            for (let r = 0; r < size; r++) {
+                for (let c = 0; c < size; c++) {
+                    // Finder patterns in 3 corners
+                    const inTopLeft = r < 7 && c < 7;
+                    const inTopRight = r < 7 && c >= size - 7;
+                    const inBottomLeft = r >= size - 7 && c < 7;
+                    let fill = false;
+
+                    if (inTopLeft || inTopRight || inBottomLeft) {
+                        const lr = inBottomLeft ? r - (size - 7) : r;
+                        const lc = inTopRight ? c - (size - 7) : c;
+                        fill = lr === 0 || lr === 6 || lc === 0 || lc === 6 || (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4);
+                    } else {
+                        fill = ((Math.abs(hash + r * 31 + c * 17) % 5) < 2);
+                    }
+                    if (fill) {
+                        cells += `<rect x="${c * 5}" y="${r * 5}" width="5" height="5" fill="#290047"/>`;
+                    }
+                }
+            }
+            return `<svg viewBox="0 0 105 105" class="w-28 h-28 mx-auto">${cells}</svg>`;
+        }
+
+        function renderBookedTrips() {
+            const container = document.getElementById('tripsContainer');
+            document.getElementById('tripCountBadge').textContent = `${state.bookedTrips.length} Active`;
+
+            container.innerHTML = state.bookedTrips.map(trip => `
+                <div class="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden">
+                    <!-- Pass Top Header -->
+                    <div class="bg-gradient-to-r from-[#3D0066] to-[#312E81] text-white p-4">
+                        <div class="flex items-center justify-between text-[10px] uppercase tracking-wider font-bold text-purple-200">
+                            <span>OXP Boarding Pass</span>
+                            <span class="bg-white/20 text-white px-2 py-0.5 rounded-full">${trip.hub} Hub</span>
+                        </div>
+                        <h3 class="font-display font-bold text-base mt-1 leading-snug">${trip.title}</h3>
+                        <div class="flex items-center gap-3 text-xs text-purple-100 mt-2">
+                            <span><i class="fa-regular fa-calendar mr-1"></i>${trip.date}</span>
+                            <span>•</span>
+                            <span>${trip.charter} (${trip.guests} Pax)</span>
+                        </div>
+                    </div>
+
+                    <!-- QR Code & Voucher ID -->
+                    <div class="p-4 text-center bg-white">
+                        <div class="inline-block p-3 rounded-2xl border-2 border-purple-100 bg-purple-50/40">
+                            ${generateSVGQRCode(trip.voucherId)}
+                        </div>
+                        <div class="mt-2 font-mono font-extrabold text-sm tracking-widest text-[#3D0066]">${trip.voucherId}</div>
+                        <div class="text-[11px] text-slate-500">Guest: <strong>${trip.guestName}</strong> • ${trip.jettyPoint}</div>
+                    </div>
+
+                    <!-- Perforated Divider -->
+                    <div class="ticket-divider border-t-2 border-dashed border-slate-200 mx-4"></div>
+
+                    <!-- Payment Split Summary -->
+                    <div class="p-4 space-y-2 text-xs">
+                        <div class="flex justify-between text-slate-600">
+                            <span>Total Experience Value</span>
+                            <span class="font-bold text-slate-900">₹${trip.totalAmount.toLocaleString('en-IN')}</span>
+                        </div>
+                        <div class="flex justify-between text-emerald-700">
+                            <span>${trip.planLabel}</span>
+                            <span class="font-bold">₹${trip.paidOnline.toLocaleString('en-IN')}</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-amber-50 border border-amber-200 px-3 py-2 rounded-xl">
+                            <span class="font-bold text-amber-900">Balance Due at Arrival</span>
+                            <span class="font-display font-extrabold text-sm text-amber-900">₹${trip.balanceDue.toLocaleString('en-IN')}</span>
+                        </div>
+
+                        <!-- Assigned Ground Host Bar -->
+                        <div class="pt-2 flex items-center justify-between gap-2">
+                            <div class="text-[11px] text-slate-500">
+                                <span class="block font-bold text-slate-800">${trip.driverName}</span>
+                                <span>OXP Ground Host Support</span>
+                            </div>
+                            <a href="tel:${trip.driverPhone}" class="bg-[#3D0066] text-white text-xs font-bold px-3 py-2 rounded-xl flex items-center gap-1.5">
+                                <i class="fa-solid fa-phone"></i> Call Host
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==================== VENDOR / DRIVER PORTAL INTERACTIONS ====================
+        function switchPortalRole(role) {
+            const vBtn = document.getElementById('roleVendorBtn');
+            const dBtn = document.getElementById('roleDriverBtn');
+            const vView = document.getElementById('portal-vendor');
+            const dView = document.getElementById('portal-driver');
+
+            if (role === 'vendor') {
+                vBtn.className = 'px-2.5 py-1 rounded-lg bg-white text-indigo-950 shadow';
+                dBtn.className = 'px-2.5 py-1 rounded-lg text-purple-200';
+                vView.classList.remove('hidden');
+                dView.classList.add('hidden');
+            } else {
+                dBtn.className = 'px-2.5 py-1 rounded-lg bg-white text-indigo-950 shadow';
+                vBtn.className = 'px-2.5 py-1 rounded-lg text-purple-200';
+                dView.classList.remove('hidden');
+                vView.classList.add('hidden');
+            }
+        }
+
+        function toggleVendorAvailability() {
+            state.vendorAvailable = !state.vendorAvailable;
+            const btn = document.getElementById('vendorStatusToggle');
+            const txt = document.getElementById('vendorStatusText');
+            if (state.vendorAvailable) {
+                btn.className = 'px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 border border-emerald-300 flex items-center gap-1.5';
+                txt.textContent = 'Available';
+                showToast('Status set to AVAILABLE for instant bookings.');
+            } else {
+                btn.className = 'px-3 py-1.5 rounded-full text-xs font-bold bg-rose-100 text-rose-700 border border-rose-300 flex items-center gap-1.5';
+                txt.textContent = 'Busy / Offline';
+                showToast('Status set to BUSY. New bookings paused.');
+            }
+        }
+
+        async function triggerVendorBuzzer() {
+            const btn = document.getElementById('buzzerTestBtn');
+            const card = document.getElementById('vendorBookingCard');
+            btn.classList.add('buzzer-active');
+            card.classList.add('ring-4', 'ring-red-400');
+            showToast('LOUD BUZZER ALERT: New Booking #OXP-8492!', 'bell');
+
+            try {
+                await Tone.start();
+                const synth = new Tone.Synth({ oscillator: { type: 'square' } }).toDestination();
+                const now = Tone.now();
+                synth.triggerAttackRelease('A5', '0.15', now);
+                synth.triggerAttackRelease('E6', '0.15', now + 0.2);
+                synth.triggerAttackRelease('A5', '0.15', now + 0.4);
+                synth.triggerAttackRelease('E6', '0.25', now + 0.6);
+            } catch (e) {
+                // Fallback if audio context restricted
+            }
+
+            setTimeout(() => {
+                btn.classList.remove('buzzer-active');
+                card.classList.remove('ring-4', 'ring-red-400');
+            }, 2200);
+        }
+
+        function respondVendorBooking(status) {
+            const actionRow = document.getElementById('vendorActionRow');
+            if (status === 'accepted') {
+                actionRow.innerHTML = `
+                    <div class="col-span-2 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold py-2.5 px-3 rounded-xl text-center">
+                        <i class="fa-solid fa-circle-check mr-1"></i> Booking Confirmed! Guest & Hub Notified.
+                    </div>
+                `;
+                showToast('Booking accepted! QR voucher activated for guest.');
+            } else {
+                actionRow.innerHTML = `
+                    <div class="col-span-2 bg-slate-100 text-slate-600 text-xs font-bold py-2.5 px-3 rounded-xl text-center">
+                        Declined — Auto-routed to next nearby OXP boat.
+                    </div>
+                `;
+                showToast('Booking declined. Re-assigned automatically.');
+            }
+        }
+
+        function saveVendorRate() {
+            const val = document.getElementById('vendorRateInput').value;
+            showToast(`Updated live charter rate to ₹${val}/hr!`);
+        }
+
+        function notifyHubOffice() {
+            showToast('Alleppey Hub Office alerted: Guest picked up & on route!');
+        }
+
+        function markBalanceSettled() {
+            const btn = document.getElementById('markBalanceBtn');
+            btn.className = 'w-full bg-emerald-600 text-white font-bold text-xs py-2.5 rounded-xl';
+            btn.innerHTML = '<i class="fa-solid fa-check-double mr-1"></i> Balance Settled at Jetty (Logged)';
+            showToast('Jetty balance payment verified & logged to HQ.');
+        }
+
+        // ==================== CUSTOMIZE MY KERALA TRIP DRAWER ====================
+        function openCustomTripDrawer() {
+            document.getElementById('customTripDrawer').classList.remove('hidden');
+        }
+
+        function closeCustomTripDrawer() {
+            document.getElementById('customTripDrawer').classList.add('hidden');
+        }
+
+        function toggleCustomHub(btn) {
+            const isSelected = btn.classList.contains('bg-[#3D0066]');
+            if (isSelected) {
+                btn.className = 'custom-hub-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700';
+            } else {
+                btn.className = 'custom-hub-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-[#3D0066] text-white';
+            }
+        }
+
+        function sendWhatsAppInquiry() {
+            const selectedChips = Array.from(document.querySelectorAll('.custom-hub-chip.bg-\\[\\#3D0066\\]')).map(el => el.textContent);
+            const hubsText = selectedChips.length ? selectedChips.join(', ') : 'Kerala';
+            const duration = document.getElementById('customDuration').value;
+            const cab = document.getElementById('customCabNeed').value;
+            const notes = document.getElementById('customNotes').value.trim();
+
+            const msg = `Hi OXP Local Expert! I want to customize a Kerala trip:\n• Hubs: ${hubsText}\n• Duration: ${duration}\n• Transport: ${cab}${notes ? `\n• Notes: ${notes}` : ''}`;
+            const waUrl = `https://wa.me/919847000000?text=${encodeURIComponent(msg)}`;
+
+            closeCustomTripDrawer();
+            showToast('Opening WhatsApp with your custom Kerala trip brief...');
+            window.open(waUrl, '_blank');
+        }
+
+        // ==================== NAVIGATION & TOAST ====================
+        function switchTab(tabName) {
+            ['explore', 'trips', 'portal', 'profile'].forEach(t => {
+                document.getElementById(`view-${t}`).classList.add('hidden');
+                const navBtn = document.getElementById(`nav-${t}`);
+                navBtn.classList.remove('text-[#3D0066]', 'font-bold');
+                navBtn.classList.add('text-slate-400', 'font-medium');
+            });
+
+            document.getElementById(`view-${tabName}`).classList.remove('hidden');
+            const activeNav = document.getElementById(`nav-${tabName}`);
+            activeNav.classList.remove('text-slate-400', 'font-medium');
+            activeNav.classList.add('text-[#3D0066]', 'font-bold');
+            document.getElementById('mainScroll').scrollTop = 0;
+        }
+
+        let toastTimer;
+        function showToast(message, icon = 'circle-check') {
+            const box = document.getElementById('toastBox');
+            const iconEl = document.getElementById('toastIcon');
+            document.getElementById('toastMsg').textContent = message;
+            iconEl.className = icon === 'bell'
+                ? 'fa-solid fa-bell text-amber-400 text-base animate-bounce'
+                : 'fa-solid fa-circle-check text-emerald-400 text-base';
+
+            box.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('hidden');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

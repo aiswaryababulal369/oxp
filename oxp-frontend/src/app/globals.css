@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+/* Kayal design system tokens (see oxp-design/design-pack.html) */
+@theme {
+  --color-plum: #3D0066;
+  --color-plum-hover: #5B1A8C;
+  --color-plum-tint: #F1E8FA;
+  --color-plum-deep: #24003D;
+  --color-marigold: #F2A900;
+  --color-marigold-tint: #FFF4D6;
+  --color-teal: #0B5C6B;
+  --color-teal-tint: #E3F3F5;
+  --color-ink: #1B1424;
+  --color-muted: #5E5468;
+  --color-canvas: #FAF8FC;
+  --color-surface: #FFFFFF;
+  --color-line: #E4DEEA;
+  --color-border: #8C8496;
+  --color-ok: #17663A;
+  --color-ok-tint: #E6F4EA;
+  --color-err: #B42318;
+  --color-err-tint: #FDECEA;
+  --color-warn: #7A4B00;
+  --color-warn-tint: #FFF4D6;
+  --font-sans: var(--font-body), "Noto Sans Malayalam", system-ui, sans-serif;
+  --font-display: var(--font-display-face), var(--font-body), system-ui, sans-serif;
+  --font-ml: var(--font-malayalam), var(--font-body), sans-serif;
+  --radius-xl2: 1.125rem;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
+:focus-visible { outline: 3px solid var(--color-marigold); outline-offset: 2px; }
+* { min-width: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+.scroll-x { overflow-x: auto; }
+.tabular { font-variant-numeric: tabular-nums; }
